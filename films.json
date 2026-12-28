@@ -1,0 +1,19 @@
+{
+ "1": {
+  "title": "SSH: refused or timed out",
+  "cover": ["REFUSED", "OR TIMED", "OUT?"],
+  "keywords": ["refused", "timed", "firewall", "sshd"],
+  "lines": [
+   ["Meera", "Connection refused and connection timed out. Same thing, right?"],
+   ["Parag", "No. Refused means the host answered, but nothing accepted the connection."],
+   ["Parag", "Check that sshd is running and listening on that port."],
+   ["Meera", "And timed out?"],
+   ["Parag", "No answer at all. Look at the network and the firewall."]
+  ],
+  "panels": [
+   [0, "error", "SSH failed", ["Connection refused", "Connection timed out"]],
+   [1, "term", "Refused: check sshd", ["$ systemctl status ssh", "$ ss -tlnp"]],
+   [3, "points", "Timed out", ["network path", "firewall rules"]]
+  ]
+ }
+}

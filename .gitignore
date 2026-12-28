@@ -1,0 +1,9 @@
+.venv/
+node_modules/
+build/
+out/
+shared/audio/*
+!shared/audio/.gitkeep
+shared/fonts/*.ttf
+__pycache__/
+shared/remotion/data.ts
