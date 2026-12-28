@@ -8,9 +8,10 @@ Blender 4.5, an NVIDIA GPU (CUDA), ffmpeg, Node, Python 3.
 
 ## Setup
 ```
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-npm install
+git clone https://github.com/rushikeshsakharleofficial/paper-reel && cd paper-reel
+./paper-install.sh
 ```
+The script checks for the tools above, installs the Python and Node packages in the folder and adds the Claude Code skill.
 Optional: put `inter800.ttf` in `shared/fonts/` for the intended look (Blender's built-in font is used otherwise).
 
 ## Make the example
@@ -19,7 +20,7 @@ Optional: put `inter800.ttf` in `shared/fonts/` for the intended look (Blender's
 2. `./render.sh 1` (set `BLENDER=/path/to/blender` if it is not on PATH).
 
 ## Use as a skill
-Copy `skills/paper-reel` to `~/.claude/skills/` and run `/paper-reel <topic>` from this folder.
+`paper-install.sh` adds the skill. Run `/paper-reel <topic>` from this folder.
 
 ## Licence
 MIT. Fonts, Blender, Remotion and Whisper models have their own licences; check Remotion's licence for company use.
