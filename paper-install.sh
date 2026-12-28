@@ -1,7 +1,13 @@
 #!/bin/sh
-# usage: ./paper-install.sh   checks tools, installs Python and Node packages here, adds the Claude Code skill
+# usage: ./paper-install.sh, or piped from curl (clones into ./paper-reel first). Checks tools, installs Python and Node packages here, adds the Claude Code skill
 # Installs nothing system-wide and never overwrites an existing skill.
-cd "$(dirname "$0")" || exit 1
+main() {  # in a function so a cut-off download runs nothing
+if [ -f "$(dirname "$0")/render.sh" ]; then
+  cd "$(dirname "$0")" || exit 1
+elif [ ! -f render.sh ]; then
+  [ -d paper-reel/.git ] || git clone -q https://github.com/rushikeshsakharleofficial/paper-reel paper-reel || exit 1
+  cd paper-reel || exit 1
+fi
 n=0
 step() {  # one bar per finished step, 5 steps
   n=$((n + 1))
@@ -35,4 +41,6 @@ else
   echo "Skill added: $skill"
 fi
 step "Setup complete"
-echo "Save your narration as shared/audio/v1.wav, then run ./render.sh 1"
+echo "Save your narration as shared/audio/v1.wav, then run ./render.sh 1 in $PWD"
+}
+main </dev/null

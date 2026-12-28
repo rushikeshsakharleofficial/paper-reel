@@ -8,6 +8,10 @@ Blender 4.5, an NVIDIA GPU (CUDA), ffmpeg, Node, Python 3.
 
 ## Setup
 ```
+curl -fsSL https://raw.githubusercontent.com/rushikeshsakharleofficial/paper-reel/main/paper-install.sh | bash
+```
+This clones the repo into `./paper-reel` and sets it up. To read the script first, clone and run it yourself:
+```
 git clone https://github.com/rushikeshsakharleofficial/paper-reel && cd paper-reel
 ./paper-install.sh
 ```
