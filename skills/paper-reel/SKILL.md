@@ -44,7 +44,7 @@ Write `out/N/quality-review.md` and say what was not checked (you cannot hear th
 
 ## Carousel (animated multi-page feed post)
 Use when asked for a feed post, slides or pages instead of a reel.
-- Work in a NEW folder per post (`carousel-YYYY-MM-DD-<topic>/` next to the reel project), never inside a film's `out/`. Import `kit.py` from the project's `shared/blender/`.
+- Work in `<day>/carousels/<topic>/` (see Folders), never inside a film's `out/`. Import `kit.py` from the project's `shared/blender/`.
 - At most 10 slides (cover included), all 1080x1350: Instagram crops every slide to the first one's shape. One MP4 per slide, 5-8 s, 15 fps animation encoded at 30.
 - Ask first: lineup, voice or music only, cast, and whether to show before publishing.
 - The first frame of each slide is its thumbnail: text and art must already be visible there.
@@ -52,3 +52,6 @@ Use when asked for a feed post, slides or pages instead of a reel.
 - Logos: official SVGs (for example `https://cdn.simpleicons.org/<name>`), only to identify the product. Never redraw them.
 - Blender SVG import: after `data.transform(scale)`, set every point's `radius = 1` before `extrude`, or the logo stretches into cones toward the camera.
 - Render one still per slide and look at them before rendering all frames. Keep sources and `caption.txt` with the post.
+
+## Folders: one per day, then by category
+New work goes in `<YYYY-MM-DD>/<category>/<name>/` beside the project folder (categories: `reels`, `carousels`; add others as needed). Reels still render in the project's `out/N/`; copy the finished files to `<day>/reels/<N-topic>/`. Do not move older folders: publishing and schedule records point at them.
