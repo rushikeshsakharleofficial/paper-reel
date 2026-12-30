@@ -65,7 +65,7 @@
   ]
  },
  "2": {
-  "title": "Thu: chmod 777 still denied",
+  "title": "chmod 777 still denied",
   "cover": [
    "777 AND STILL",
    "PERMISSION",
@@ -166,7 +166,7 @@
   ]
  },
  "3": {
-  "title": "Fri: grep part 2",
+  "title": "grep part 2",
   "cover": [
    "GREP",
    "PART",
@@ -260,7 +260,7 @@
   ]
  },
  "4": {
-  "title": "Sat: SSH key, still password",
+  "title": "SSH key, still password",
   "cover": [
    "KEY ADDED,",
    "STILL ASKS",
@@ -368,7 +368,7 @@
   ]
  },
  "5": {
-  "title": "Mon: port already in use",
+  "title": "port already in use",
   "cover": [
    "PORT",
    "ALREADY",
@@ -464,7 +464,7 @@
   ]
  },
  "6": {
-  "title": "Tue: works manually, not in cron",
+  "title": "works manually, not in cron",
   "cover": [
    "WORKS BY HAND,",
    "FAILS IN",
@@ -561,7 +561,7 @@
   ]
  },
  "7": {
-  "title": "Wed: lost sudo",
+  "title": "lost sudo",
   "cover": [
    "SUDO",
    "ACCESS",

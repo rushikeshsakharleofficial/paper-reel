@@ -92,7 +92,7 @@ export const Reel: React.FC<{data: VideoData}> = ({data}) => {
         );
       })}
       <Captions data={data} t={t} />
-      <div style={{position: "absolute", top: 70, right: 46, font: "800 26px Inter", color: cream, opacity: 0.6}}>@yourhandle</div>
+      <div style={{position: "absolute", top: 70, right: 46, font: "800 26px Inter", color: cream, opacity: 0.6}}>@sysupdate</div>
       <Audio src={staticFile(`audio/v${data.n}.mix.wav`)} />
     </AbsoluteFill>
   );
@@ -107,7 +107,7 @@ export const Cover: React.FC<{data: VideoData}> = ({data}) => (
         <div key={l} style={{font: `900 ${data.cover.size}px/1.08 Fraunces`, color: i === data.cover.hot ? "#c2402c" : navy}}>{l}</div>
       ))}
     </div>
-    <div style={{position: "absolute", top: 300, left: 0, right: 0, display: "flex", justifyContent: "center"}}>
+    <div style={{position: "absolute", top: 80, left: 0, right: 0, display: "flex", justifyContent: "center"}}>
       <div style={{background: mint, color: navy, font: "800 34px Inter", padding: "12px 26px", borderRadius: 10}}>{data.cover.tag}</div>
     </div>
   </AbsoluteFill>
