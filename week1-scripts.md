@@ -1,6 +1,6 @@
-# SysUpdate week 1 scripts
+# Week 1 scripts (Hindi/Hinglish)
 
-One reel per day. End card: Follow for daily server fixes.
+One reel per day. Voice: read the Devanagari text in timing_lines (films.json).
 
 ## Thu: chmod 777 still denied
 Cover: 777 AND STILL PERMISSION DENIED?
@@ -11,33 +11,33 @@ Cover: 777 AND STILL PERMISSION DENIED?
 $ ./deploy.sh
 Permission denied
 ```
-- **Meera:** I gave the file 777. Still permission denied!
-- **Parag:** Undo that first. 777 lets every user change your file.
+- **Meera:** Maine file ko 777 diya. Phir bhi permission denied!
+- **Parag:** Pehle woh wapas lo. 777 se koi bhi file badal sakta hai.
 
 *Screen: Check the whole path*
 ```
 $ namei -l /opt/app/deploy.sh
 ```
-- **Parag:** Linux checks every folder in the path, not only the file.
-- **Parag:** Run namei dash l. One folder without execute permission blocks you.
-- **Meera:** All folders are fine.
+- **Parag:** Linux raaste ka har folder check karta hai, sirf file nahi.
+- **Parag:** namei -l chalao. Ek folder pe execute permission nahi, toh band.
+- **Meera:** Saare folder theek hain.
 
 *Screen: Check mount and SELinux*
 ```
 $ findmnt -T /opt/app
 $ sudo ausearch -m avc -ts recent
 ```
-- **Parag:** Then check the mount. With noexec, scripts will not run directly.
-- **Parag:** Still stuck? Check SELinux or AppArmor logs.
+- **Parag:** Phir mount dekho. noexec ho toh script seedha nahi chalegi.
+- **Parag:** Ab bhi atke ho? SELinux ya AppArmor ke logs dekho.
 
-*Screen: What blocked you?*
+*Screen: Kisne roka?*
 ```
 folder
 noexec
 SELinux
 ```
-- **Meera:** So chmod was never the fix?
-- **Parag:** Find who is blocking, then change only that. Save this. What blocked you last time?
+- **Meera:** Matlab chmod fix tha hi nahi?
+- **Parag:** Kaun rok raha hai woh dhoondho, sirf wahi badlo. Save karo. Aapko kisne roka tha?
 
 ## Fri: grep part 2
 Cover: GREP PART TWO
@@ -49,33 +49,33 @@ grep -i
 grep -C 3
 zgrep
 ```
-- **Meera:** Last time: ignore case, context lines, and zgrep. What next?
+- **Meera:** Pichli baar case ignore, context lines aur zgrep dekha. Aage?
 
 *Screen: Search folders, two words*
 ```
 $ grep -rn 8080 /etc/nginx
 $ grep -E 'error|fail' app.log
 ```
-- **Parag:** Don't know which file? grep dash r n searches the folder and gives line numbers.
-- **Parag:** Need two words at once? Use dash E with a pipe between them.
+- **Parag:** File pata nahi? grep -rn poora folder search karke line number deta hai.
+- **Parag:** Do words ek saath chahiye? -E lagao, beech mein pipe.
 
 *Screen: Hide comments, count*
 ```
 $ grep -vE '^\s*(#|$)' /etc/ssh/sshd_config
 $ sudo grep -c 'Failed password' /var/log/auth.log
 ```
-- **Parag:** Config full of comments? Dash v hides them.
-- **Meera:** And how many failed logins?
-- **Parag:** Dash c counts matching lines. No scrolling.
+- **Parag:** Config mein comments bhare hain? -v unko hata deta hai.
+- **Meera:** Aur kitne failed logins hue?
+- **Parag:** -c matching lines gin deta hai. Scroll nahi karna.
 
-*Screen: Your daily flag?*
+*Screen: Aapka flag?*
 ```
 -r
 -E
 -v
 -c
 ```
-- **Parag:** Save this. Which grep flag do you use daily?
+- **Parag:** Save karo. Aap roz kaunsa grep flag use karte ho?
 
 ## Sat: SSH key, still password
 Cover: KEY ADDED, STILL ASKS PASSWORD?
@@ -85,15 +85,15 @@ Cover: KEY ADDED, STILL ASKS PASSWORD?
 ```
 user@server's password:
 ```
-- **Meera:** I added my SSH key. It still asks for a password!
-- **Parag:** First read the prompt. Passphrase means your key is working.
-- **Parag:** Password means the server did not accept the key.
+- **Meera:** SSH key add kar di. Phir bhi password maang raha hai!
+- **Parag:** Pehle prompt padho. Passphrase maange toh key chal rahi hai.
+- **Parag:** Password maange toh server ne key accept nahi ki.
 
 *Screen: See what is offered*
 ```
 $ ssh -v user@server
 ```
-- **Parag:** Run ssh dash v and see which key is offered.
+- **Parag:** ssh -v chalao aur dekho kaunsi key offer hui.
 
 *Screen: Fix on the server*
 ```
@@ -101,22 +101,22 @@ $ chmod 700 ~/.ssh
 $ chmod 600 ~/.ssh/authorized_keys
 $ chmod go-w ~
 ```
-- **Parag:** Then permissions. Dot ssh needs 700, authorized keys needs 600.
-- **Meera:** Done. Still asking.
-- **Parag:** Your home folder must not be writable by group or others.
+- **Parag:** Phir permissions. .ssh ko 700, authorized_keys ko 600.
+- **Meera:** Kar diya. Ab bhi maang raha hai.
+- **Parag:** Home folder pe group ya others ko write nahi hona chahiye.
 
 *Screen: Read the reason*
 ```
 $ sudo journalctl -u ssh -n 30
 ```
-- **Parag:** The server log tells the real reason. Check it.
+- **Parag:** Asli wajah server ke log mein milegi. Wahan dekho.
 
-*Screen: Which prompt?*
+*Screen: Kya maanga?*
 ```
 passphrase
 password
 ```
-- **Parag:** Save this before your interview. Did yours ask for passphrase or password?
+- **Parag:** Interview se pehle save karo. Aapse kya maanga, passphrase ya password?
 
 ## Mon: port already in use
 Cover: PORT ALREADY IN USE?
@@ -126,15 +126,15 @@ Cover: PORT ALREADY IN USE?
 ```
 Address already in use
 ```
-- **Meera:** My app says address already in use. Reboot the server?
+- **Meera:** App bol raha hai address already in use. Server reboot karun?
 
 *Screen: Who owns port 8080*
 ```
 $ sudo ss -ltnp 'sport = :8080'
 ```
-- **Parag:** No. Find who owns the port.
-- **Parag:** ss dash l t n p shows the process and its PID. Use sudo.
-- **Meera:** Found it. Kill dash 9?
+- **Parag:** Nahi. Pehle dekho port kiske paas hai.
+- **Parag:** sudo ke saath ss -ltnp process aur PID dikhata hai.
+- **Meera:** Mil gaya. kill -9 maar doon?
 
 *Screen: Stop it safely*
 ```
@@ -142,17 +142,17 @@ $ systemctl status <PID>
 $ sudo systemctl stop <name>
 $ sudo kill <PID>
 ```
-- **Parag:** Not yet. Check if it belongs to a service.
-- **Parag:** If it is a service, stop it with systemctl. Otherwise it may come back.
-- **Parag:** Plain kill first. Kill 9 is the last step.
+- **Parag:** Abhi nahi. Pehle check karo ki woh koi service hai kya.
+- **Parag:** Service hai toh systemctl se band karo, warna wapas aa sakti hai.
+- **Parag:** Pehle sirf kill. kill -9 aakhri step hai.
 
-*Screen: Who took it?*
+*Screen: Kisne liya?*
 ```
 nginx
 node
 java
 ```
-- **Parag:** Save this. Which app took your port?
+- **Parag:** Save karo. Aapka port kis app ne liya tha?
 
 ## Tue: works manually, not in cron
 Cover: WORKS BY HAND, FAILS IN CRON?
@@ -163,33 +163,33 @@ Cover: WORKS BY HAND, FAILS IN CRON?
 manual run: OK
 cron run: nothing
 ```
-- **Meera:** My script works fine. In cron, nothing happens!
+- **Meera:** Script haath se chalti hai. Cron mein kuch nahi hota!
 
 *Screen: Full path and log*
 ```
 $ crontab -e
 0 2 * * * /opt/backup.sh >> /tmp/backup.log 2>&1
 ```
-- **Parag:** Cron gets a very small environment. Its PATH is short.
-- **Parag:** Use full paths for commands and files.
-- **Meera:** How do I see the error?
-- **Parag:** Send output and errors to a log file.
+- **Parag:** Cron ko bahut chhota environment milta hai. Uska PATH short hota hai.
+- **Parag:** Commands aur files ka poora path likho.
+- **Meera:** Error kaise dikhega?
+- **Parag:** Output aur errors dono log file mein bhejo.
 
 *Screen: Percent and cron log*
 ```
 date +\%F
 $ journalctl -u cron
 ```
-- **Parag:** Also, a percent sign in crontab must be escaped.
-- **Parag:** And check the cron log to see if it even started.
+- **Parag:** Aur crontab mein percent sign ko escape karna padta hai.
+- **Parag:** Cron ka log bhi dekho, job start hui ya nahi.
 
-*Screen: What broke it?*
+*Screen: Kya toota?*
 ```
 PATH
 percent
 permissions
 ```
-- **Parag:** Save this. What broke your cron job?
+- **Parag:** Save karo. Aapki cron job kyun tooti thi?
 
 ## Wed: lost sudo
 Cover: SUDO ACCESS GONE?
@@ -199,8 +199,8 @@ Cover: SUDO ACCESS GONE?
 ```
 user is not in the sudoers file
 ```
-- **Meera:** I removed myself from the sudo group. Is the server finished?
-- **Parag:** No. But you need console access, on a machine you are allowed to fix.
+- **Meera:** Maine khud ko sudo group se hata diya. Server gaya?
+- **Parag:** Nahi. Par console access chahiye, aur machine fix karne ki permission.
 
 *Screen: Recovery root shell*
 ```
@@ -208,25 +208,25 @@ $ mount -o remount,rw /
 $ usermod -aG sudo yourname
 $ reboot
 ```
-- **Parag:** On Ubuntu, reboot into recovery mode and open the root shell.
-- **Parag:** Remount the disk as read write.
-- **Parag:** Add your user back to the sudo group, then reboot.
-- **Meera:** And on Red Hat?
-- **Parag:** The group is called wheel. The boot steps are different.
+- **Parag:** Ubuntu mein recovery mode mein reboot karo aur root shell kholo.
+- **Parag:** Disk ko read write mein remount karo.
+- **Parag:** User ko wapas sudo group mein daalo, phir reboot.
+- **Meera:** Aur Red Hat pe?
+- **Parag:** Wahan group ka naam wheel hai. Boot ke steps alag hain.
 
 *Screen: Prevent it*
 ```
 usermod -aG, never -G alone
 keep a second admin
 ```
-- **Parag:** Next time, never use usermod capital G without small a.
+- **Parag:** Aage se usermod mein capital G, small a ke bina mat chalana.
 
-*Screen: Locked out before?*
+*Screen: Kabhi lock hue?*
 ```
 yes
 not yet
 ```
-- **Parag:** Save this. Have you ever locked yourself out?
+- **Parag:** Save karo. Kabhi khud ko lock out kiya hai?
 
 ## Sun: carousel, 9 Linux troubleshooting interview questions
 1. Cover: 9 Linux troubleshooting questions freshers get

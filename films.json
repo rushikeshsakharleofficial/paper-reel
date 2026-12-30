@@ -73,46 +73,46 @@
   ],
   "keywords": [
    "denied",
-   "parent",
+   "folder",
    "noexec",
    "SELinux"
   ],
   "lines": [
    [
     "Meera",
-    "I gave the file 777. Still permission denied!"
+    "Maine file ko 777 diya. Phir bhi permission denied!"
    ],
    [
     "Parag",
-    "Undo that first. 777 lets every user change your file."
+    "Pehle woh wapas lo. 777 se koi bhi file badal sakta hai."
    ],
    [
     "Parag",
-    "Linux checks every folder in the path, not only the file."
+    "Linux raaste ka har folder check karta hai, sirf file nahi."
    ],
    [
     "Parag",
-    "Run namei dash l. One folder without execute permission blocks you."
+    "namei -l chalao. Ek folder pe execute permission nahi, toh band."
    ],
    [
     "Meera",
-    "All folders are fine."
+    "Saare folder theek hain."
    ],
    [
     "Parag",
-    "Then check the mount. With noexec, scripts will not run directly."
+    "Phir mount dekho. noexec ho toh script seedha nahi chalegi."
    ],
    [
     "Parag",
-    "Still stuck? Check SELinux or AppArmor logs."
+    "Ab bhi atke ho? SELinux ya AppArmor ke logs dekho."
    ],
    [
     "Meera",
-    "So chmod was never the fix?"
+    "Matlab chmod fix tha hi nahi?"
    ],
    [
     "Parag",
-    "Find who is blocking, then change only that. Save this. What blocked you last time?"
+    "Kaun rok raha hai woh dhoondho, sirf wahi badlo. Save karo. Aapko kisne roka tha?"
    ]
   ],
   "panels": [
@@ -145,13 +145,24 @@
    [
     7,
     "ask",
-    "What blocked you?",
+    "Kisne roka?",
     [
      "folder",
      "noexec",
      "SELinux"
     ]
    ]
+  ],
+  "timing_lines": [
+   "मैंने फाइल को 777 दिया. फिर भी परमिशन डिनाइड!",
+   "पहले वो वापस लो. 777 से कोई भी फाइल बदल सकता है.",
+   "लिनक्स रास्ते का हर फोल्डर चेक करता है, सिर्फ फाइल नहीं.",
+   "नेमआई -एल चलाओ. एक फोल्डर पे एक्ज़ीक्यूट परमिशन नहीं, तो बंद.",
+   "सारे फोल्डर ठीक हैं.",
+   "फिर माउंट देखो. नोएक्सेक हो तो स्क्रिप्ट सीधा नहीं चलेगी.",
+   "अब भी अटके हो? एसईलिनक्स या ऐपआर्मर के लॉग्स देखो.",
+   "मतलब सीएचमॉड फिक्स था ही नहीं?",
+   "कौन रोक रहा है वो ढूंढो, सिर्फ वही बदलो. सेव करो. आपको किसने रोका था?"
   ]
  },
  "3": {
@@ -163,38 +174,38 @@
   ],
   "keywords": [
    "grep",
-   "recursive",
-   "count",
-   "comments"
+   "folder",
+   "comments",
+   "lines"
   ],
   "lines": [
    [
     "Meera",
-    "Last time: ignore case, context lines, and zgrep. What next?"
+    "Pichli baar case ignore, context lines aur zgrep dekha. Aage?"
    ],
    [
     "Parag",
-    "Don't know which file? grep dash r n searches the folder and gives line numbers."
+    "File pata nahi? grep -rn poora folder search karke line number deta hai."
    ],
    [
     "Parag",
-    "Need two words at once? Use dash E with a pipe between them."
+    "Do words ek saath chahiye? -E lagao, beech mein pipe."
    ],
    [
     "Parag",
-    "Config full of comments? Dash v hides them."
+    "Config mein comments bhare hain? -v unko hata deta hai."
    ],
    [
     "Meera",
-    "And how many failed logins?"
+    "Aur kitne failed logins hue?"
    ],
    [
     "Parag",
-    "Dash c counts matching lines. No scrolling."
+    "-c matching lines gin deta hai. Scroll nahi karna."
    ],
    [
     "Parag",
-    "Save this. Which grep flag do you use daily?"
+    "Save karo. Aap roz kaunsa grep flag use karte ho?"
    ]
   ],
   "panels": [
@@ -229,7 +240,7 @@
    [
     6,
     "ask",
-    "Your daily flag?",
+    "Aapka flag?",
     [
      "-r",
      "-E",
@@ -237,6 +248,15 @@
      "-c"
     ]
    ]
+  ],
+  "timing_lines": [
+   "पिछली बार केस इग्नोर, कॉन्टेक्स्ट लाइन्स और ज़ेडग्रेप देखा. आगे?",
+   "फाइल पता नहीं? ग्रेप -आरएन पूरा फोल्डर सर्च करके लाइन नंबर देता है.",
+   "दो वर्ड्स एक साथ चाहिए? -ई लगाओ, बीच में पाइप.",
+   "कॉन्फिग में कमेंट्स भरे हैं? -वी उनको हटा देता है.",
+   "और कितने फेल्ड लॉगिन्स हुए?",
+   "-सी मैचिंग लाइन्स गिन देता है. स्क्रॉल नहीं करना.",
+   "सेव करो. आप रोज़ कौनसा ग्रेप फ्लैग यूज़ करते हो?"
   ]
  },
  "4": {
@@ -255,39 +275,39 @@
   "lines": [
    [
     "Meera",
-    "I added my SSH key. It still asks for a password!"
+    "SSH key add kar di. Phir bhi password maang raha hai!"
    ],
    [
     "Parag",
-    "First read the prompt. Passphrase means your key is working."
+    "Pehle prompt padho. Passphrase maange toh key chal rahi hai."
    ],
    [
     "Parag",
-    "Password means the server did not accept the key."
+    "Password maange toh server ne key accept nahi ki."
    ],
    [
     "Parag",
-    "Run ssh dash v and see which key is offered."
+    "ssh -v chalao aur dekho kaunsi key offer hui."
    ],
    [
     "Parag",
-    "Then permissions. Dot ssh needs 700, authorized keys needs 600."
+    "Phir permissions. .ssh ko 700, authorized_keys ko 600."
    ],
    [
     "Meera",
-    "Done. Still asking."
+    "Kar diya. Ab bhi maang raha hai."
    ],
    [
     "Parag",
-    "Your home folder must not be writable by group or others."
+    "Home folder pe group ya others ko write nahi hona chahiye."
    ],
    [
     "Parag",
-    "The server log tells the real reason. Check it."
+    "Asli wajah server ke log mein milegi. Wahan dekho."
    ],
    [
     "Parag",
-    "Save this before your interview. Did yours ask for passphrase or password?"
+    "Interview se pehle save karo. Aapse kya maanga, passphrase ya password?"
    ]
   ],
   "panels": [
@@ -328,12 +348,23 @@
    [
     8,
     "ask",
-    "Which prompt?",
+    "Kya maanga?",
     [
      "passphrase",
      "password"
     ]
    ]
+  ],
+  "timing_lines": [
+   "एसएसएच की ऐड कर दी. फिर भी पासवर्ड मांग रहा है!",
+   "पहले प्रॉम्प्ट पढ़ो. पासफ्रेज़ मांगे तो की चल रही है.",
+   "पासवर्ड मांगे तो सर्वर ने की एक्सेप्ट नहीं की.",
+   "एसएसएच -वी चलाओ और देखो कौनसी की ऑफर हुई.",
+   "फिर परमिशन्स. डॉटएसएसएच को 700, ऑथराइज़्डकीज़ को 600.",
+   "कर दिया. अब भी मांग रहा है.",
+   "होम फोल्डर पे ग्रुप या अदर्स को राइट नहीं होना चाहिए.",
+   "असली वजह सर्वर के लॉग में मिलेगी. वहां देखो.",
+   "इंटरव्यू से पहले सेव करो. आपसे क्या मांगा, पासफ्रेज़ या पासवर्ड?"
   ]
  },
  "5": {
@@ -352,35 +383,35 @@
   "lines": [
    [
     "Meera",
-    "My app says address already in use. Reboot the server?"
+    "App bol raha hai address already in use. Server reboot karun?"
    ],
    [
     "Parag",
-    "No. Find who owns the port."
+    "Nahi. Pehle dekho port kiske paas hai."
    ],
    [
     "Parag",
-    "ss dash l t n p shows the process and its PID. Use sudo."
+    "sudo ke saath ss -ltnp process aur PID dikhata hai."
    ],
    [
     "Meera",
-    "Found it. Kill dash 9?"
+    "Mil gaya. kill -9 maar doon?"
    ],
    [
     "Parag",
-    "Not yet. Check if it belongs to a service."
+    "Abhi nahi. Pehle check karo ki woh koi service hai kya."
    ],
    [
     "Parag",
-    "If it is a service, stop it with systemctl. Otherwise it may come back."
+    "Service hai toh systemctl se band karo, warna wapas aa sakti hai."
    ],
    [
     "Parag",
-    "Plain kill first. Kill 9 is the last step."
+    "Pehle sirf kill. kill -9 aakhri step hai."
    ],
    [
     "Parag",
-    "Save this. Which app took your port?"
+    "Save karo. Aapka port kis app ne liya tha?"
    ]
   ],
   "panels": [
@@ -413,13 +444,23 @@
    [
     7,
     "ask",
-    "Who took it?",
+    "Kisne liya?",
     [
      "nginx",
      "node",
      "java"
     ]
    ]
+  ],
+  "timing_lines": [
+   "ऐप बोल रहा है एड्रेस ऑलरेडी इन यूज़. सर्वर रीबूट करूं?",
+   "नहीं. पहले देखो पोर्ट किसके पास है.",
+   "सूडो के साथ एसएस -एलटीएनपी प्रोसेस और पीआईडी दिखाता है.",
+   "मिल गया. किल -9 मार दूं?",
+   "अभी नहीं. पहले चेक करो कि वो कोई सर्विस है क्या.",
+   "सर्विस है तो सिस्टमसीटीएल से बंद करो, वरना वापस आ सकती है.",
+   "पहले सिर्फ किल. किल -9 आखरी स्टेप है.",
+   "सेव करो. आपका पोर्ट किस ऐप ने लिया था?"
   ]
  },
  "6": {
@@ -430,43 +471,43 @@
    "CRON?"
   ],
   "keywords": [
-   "cron",
+   "Cron",
    "PATH",
    "log",
-   "full"
+   "path"
   ],
   "lines": [
    [
     "Meera",
-    "My script works fine. In cron, nothing happens!"
+    "Script haath se chalti hai. Cron mein kuch nahi hota!"
    ],
    [
     "Parag",
-    "Cron gets a very small environment. Its PATH is short."
+    "Cron ko bahut chhota environment milta hai. Uska PATH short hota hai."
    ],
    [
     "Parag",
-    "Use full paths for commands and files."
+    "Commands aur files ka poora path likho."
    ],
    [
     "Meera",
-    "How do I see the error?"
+    "Error kaise dikhega?"
    ],
    [
     "Parag",
-    "Send output and errors to a log file."
+    "Output aur errors dono log file mein bhejo."
    ],
    [
     "Parag",
-    "Also, a percent sign in crontab must be escaped."
+    "Aur crontab mein percent sign ko escape karna padta hai."
    ],
    [
     "Parag",
-    "And check the cron log to see if it even started."
+    "Cron ka log bhi dekho, job start hui ya nahi."
    ],
    [
     "Parag",
-    "Save this. What broke your cron job?"
+    "Save karo. Aapki cron job kyun tooti thi?"
    ]
   ],
   "panels": [
@@ -500,13 +541,23 @@
    [
     7,
     "ask",
-    "What broke it?",
+    "Kya toota?",
     [
      "PATH",
      "percent",
      "permissions"
     ]
    ]
+  ],
+  "timing_lines": [
+   "स्क्रिप्ट हाथ से चलती है. क्रॉन में कुछ नहीं होता!",
+   "क्रॉन को बहुत छोटा एनवायरनमेंट मिलता है. उसका पाथ शॉर्ट होता है.",
+   "कमांड्स और फाइल्स का पूरा पाथ लिखो.",
+   "एरर कैसे दिखेगा?",
+   "आउटपुट और एरर्स दोनों लॉग फाइल में भेजो.",
+   "और क्रॉनटैब में परसेंट साइन को एस्केप करना पड़ता है.",
+   "क्रॉन का लॉग भी देखो, जॉब स्टार्ट हुई या नहीं.",
+   "सेव करो. आपकी क्रॉन जॉब क्यों टूटी थी?"
   ]
  },
  "7": {
@@ -518,46 +569,46 @@
   ],
   "keywords": [
    "sudo",
+   "console",
    "recovery",
-   "group",
-   "console"
+   "wheel"
   ],
   "lines": [
    [
     "Meera",
-    "I removed myself from the sudo group. Is the server finished?"
+    "Maine khud ko sudo group se hata diya. Server gaya?"
    ],
    [
     "Parag",
-    "No. But you need console access, on a machine you are allowed to fix."
+    "Nahi. Par console access chahiye, aur machine fix karne ki permission."
    ],
    [
     "Parag",
-    "On Ubuntu, reboot into recovery mode and open the root shell."
+    "Ubuntu mein recovery mode mein reboot karo aur root shell kholo."
    ],
    [
     "Parag",
-    "Remount the disk as read write."
+    "Disk ko read write mein remount karo."
    ],
    [
     "Parag",
-    "Add your user back to the sudo group, then reboot."
+    "User ko wapas sudo group mein daalo, phir reboot."
    ],
    [
     "Meera",
-    "And on Red Hat?"
+    "Aur Red Hat pe?"
    ],
    [
     "Parag",
-    "The group is called wheel. The boot steps are different."
+    "Wahan group ka naam wheel hai. Boot ke steps alag hain."
    ],
    [
     "Parag",
-    "Next time, never use usermod capital G without small a."
+    "Aage se usermod mein capital G, small a ke bina mat chalana."
    ],
    [
     "Parag",
-    "Save this. Have you ever locked yourself out?"
+    "Save karo. Kabhi khud ko lock out kiya hai?"
    ]
   ],
   "panels": [
@@ -591,12 +642,23 @@
    [
     8,
     "ask",
-    "Locked out before?",
+    "Kabhi lock hue?",
     [
      "yes",
      "not yet"
     ]
    ]
+  ],
+  "timing_lines": [
+   "मैंने खुद को सूडो ग्रुप से हटा दिया. सर्वर गया?",
+   "नहीं. पर कंसोल एक्सेस चाहिए, और मशीन फिक्स करने की परमिशन.",
+   "उबंटू में रिकवरी मोड में रीबूट करो और रूट शेल खोलो.",
+   "डिस्क को रीड राइट में रीमाउंट करो.",
+   "यूज़र को वापस सूडो ग्रुप में डालो, फिर रीबूट.",
+   "और रेड हैट पे?",
+   "वहां ग्रुप का नाम व्हील है. बूट के स्टेप्स अलग हैं.",
+   "आगे से यूज़रमॉड में कैपिटल जी, स्मॉल ए के बिना मत चलाना.",
+   "सेव करो. कभी खुद को लॉक आउट किया है?"
   ]
  }
 }
