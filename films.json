@@ -1,19 +1,602 @@
 {
  "1": {
   "title": "SSH: refused or timed out",
-  "cover": ["REFUSED", "OR TIMED", "OUT?"],
-  "keywords": ["refused", "timed", "firewall", "sshd"],
+  "cover": [
+   "REFUSED",
+   "OR TIMED",
+   "OUT?"
+  ],
+  "keywords": [
+   "refused",
+   "timed",
+   "firewall",
+   "sshd"
+  ],
   "lines": [
-   ["Meera", "Connection refused and connection timed out. Same thing, right?"],
-   ["Parag", "No. Refused means the host answered, but nothing accepted the connection."],
-   ["Parag", "Check that sshd is running and listening on that port."],
-   ["Meera", "And timed out?"],
-   ["Parag", "No answer at all. Look at the network and the firewall."]
+   [
+    "Meera",
+    "Connection refused and connection timed out. Same thing, right?"
+   ],
+   [
+    "Parag",
+    "No. Refused means the host answered, but nothing accepted the connection."
+   ],
+   [
+    "Parag",
+    "Check that sshd is running and listening on that port."
+   ],
+   [
+    "Meera",
+    "And timed out?"
+   ],
+   [
+    "Parag",
+    "No answer at all. Look at the network and the firewall."
+   ]
   ],
   "panels": [
-   [0, "error", "SSH failed", ["Connection refused", "Connection timed out"]],
-   [1, "term", "Refused: check sshd", ["$ systemctl status ssh", "$ ss -tlnp"]],
-   [3, "points", "Timed out", ["network path", "firewall rules"]]
+   [
+    0,
+    "error",
+    "SSH failed",
+    [
+     "Connection refused",
+     "Connection timed out"
+    ]
+   ],
+   [
+    1,
+    "term",
+    "Refused: check sshd",
+    [
+     "$ systemctl status ssh",
+     "$ ss -tlnp"
+    ]
+   ],
+   [
+    3,
+    "points",
+    "Timed out",
+    [
+     "network path",
+     "firewall rules"
+    ]
+   ]
+  ]
+ },
+ "2": {
+  "title": "Thu: chmod 777 still denied",
+  "cover": [
+   "777 AND STILL",
+   "PERMISSION",
+   "DENIED?"
+  ],
+  "keywords": [
+   "denied",
+   "parent",
+   "noexec",
+   "SELinux"
+  ],
+  "lines": [
+   [
+    "Meera",
+    "I gave the file 777. Still permission denied!"
+   ],
+   [
+    "Parag",
+    "Undo that first. 777 lets every user change your file."
+   ],
+   [
+    "Parag",
+    "Linux checks every folder in the path, not only the file."
+   ],
+   [
+    "Parag",
+    "Run namei dash l. One folder without execute permission blocks you."
+   ],
+   [
+    "Meera",
+    "All folders are fine."
+   ],
+   [
+    "Parag",
+    "Then check the mount. With noexec, scripts will not run directly."
+   ],
+   [
+    "Parag",
+    "Still stuck? Check SELinux or AppArmor logs."
+   ],
+   [
+    "Meera",
+    "So chmod was never the fix?"
+   ],
+   [
+    "Parag",
+    "Find who is blocking, then change only that. Save this. What blocked you last time?"
+   ]
+  ],
+  "panels": [
+   [
+    0,
+    "error",
+    "Still denied",
+    [
+     "$ ./deploy.sh",
+     "Permission denied"
+    ]
+   ],
+   [
+    2,
+    "term",
+    "Check the whole path",
+    [
+     "$ namei -l /opt/app/deploy.sh"
+    ]
+   ],
+   [
+    5,
+    "term",
+    "Check mount and SELinux",
+    [
+     "$ findmnt -T /opt/app",
+     "$ sudo ausearch -m avc -ts recent"
+    ]
+   ],
+   [
+    7,
+    "ask",
+    "What blocked you?",
+    [
+     "folder",
+     "noexec",
+     "SELinux"
+    ]
+   ]
+  ]
+ },
+ "3": {
+  "title": "Fri: grep part 2",
+  "cover": [
+   "GREP",
+   "PART",
+   "TWO"
+  ],
+  "keywords": [
+   "grep",
+   "recursive",
+   "count",
+   "comments"
+  ],
+  "lines": [
+   [
+    "Meera",
+    "Last time: ignore case, context lines, and zgrep. What next?"
+   ],
+   [
+    "Parag",
+    "Don't know which file? grep dash r n searches the folder and gives line numbers."
+   ],
+   [
+    "Parag",
+    "Need two words at once? Use dash E with a pipe between them."
+   ],
+   [
+    "Parag",
+    "Config full of comments? Dash v hides them."
+   ],
+   [
+    "Meera",
+    "And how many failed logins?"
+   ],
+   [
+    "Parag",
+    "Dash c counts matching lines. No scrolling."
+   ],
+   [
+    "Parag",
+    "Save this. Which grep flag do you use daily?"
+   ]
+  ],
+  "panels": [
+   [
+    0,
+    "points",
+    "Part 1 recap",
+    [
+     "grep -i",
+     "grep -C 3",
+     "zgrep"
+    ]
+   ],
+   [
+    1,
+    "term",
+    "Search folders, two words",
+    [
+     "$ grep -rn 8080 /etc/nginx",
+     "$ grep -E 'error|fail' app.log"
+    ]
+   ],
+   [
+    3,
+    "term",
+    "Hide comments, count",
+    [
+     "$ grep -vE '^\\s*(#|$)' /etc/ssh/sshd_config",
+     "$ sudo grep -c 'Failed password' /var/log/auth.log"
+    ]
+   ],
+   [
+    6,
+    "ask",
+    "Your daily flag?",
+    [
+     "-r",
+     "-E",
+     "-v",
+     "-c"
+    ]
+   ]
+  ]
+ },
+ "4": {
+  "title": "Sat: SSH key, still password",
+  "cover": [
+   "KEY ADDED,",
+   "STILL ASKS",
+   "PASSWORD?"
+  ],
+  "keywords": [
+   "key",
+   "permissions",
+   "700",
+   "600"
+  ],
+  "lines": [
+   [
+    "Meera",
+    "I added my SSH key. It still asks for a password!"
+   ],
+   [
+    "Parag",
+    "First read the prompt. Passphrase means your key is working."
+   ],
+   [
+    "Parag",
+    "Password means the server did not accept the key."
+   ],
+   [
+    "Parag",
+    "Run ssh dash v and see which key is offered."
+   ],
+   [
+    "Parag",
+    "Then permissions. Dot ssh needs 700, authorized keys needs 600."
+   ],
+   [
+    "Meera",
+    "Done. Still asking."
+   ],
+   [
+    "Parag",
+    "Your home folder must not be writable by group or others."
+   ],
+   [
+    "Parag",
+    "The server log tells the real reason. Check it."
+   ],
+   [
+    "Parag",
+    "Save this before your interview. Did yours ask for passphrase or password?"
+   ]
+  ],
+  "panels": [
+   [
+    0,
+    "error",
+    "Key ignored?",
+    [
+     "user@server's password:"
+    ]
+   ],
+   [
+    3,
+    "term",
+    "See what is offered",
+    [
+     "$ ssh -v user@server"
+    ]
+   ],
+   [
+    4,
+    "term",
+    "Fix on the server",
+    [
+     "$ chmod 700 ~/.ssh",
+     "$ chmod 600 ~/.ssh/authorized_keys",
+     "$ chmod go-w ~"
+    ]
+   ],
+   [
+    7,
+    "term",
+    "Read the reason",
+    [
+     "$ sudo journalctl -u ssh -n 30"
+    ]
+   ],
+   [
+    8,
+    "ask",
+    "Which prompt?",
+    [
+     "passphrase",
+     "password"
+    ]
+   ]
+  ]
+ },
+ "5": {
+  "title": "Mon: port already in use",
+  "cover": [
+   "PORT",
+   "ALREADY",
+   "IN USE?"
+  ],
+  "keywords": [
+   "port",
+   "process",
+   "PID",
+   "service"
+  ],
+  "lines": [
+   [
+    "Meera",
+    "My app says address already in use. Reboot the server?"
+   ],
+   [
+    "Parag",
+    "No. Find who owns the port."
+   ],
+   [
+    "Parag",
+    "ss dash l t n p shows the process and its PID. Use sudo."
+   ],
+   [
+    "Meera",
+    "Found it. Kill dash 9?"
+   ],
+   [
+    "Parag",
+    "Not yet. Check if it belongs to a service."
+   ],
+   [
+    "Parag",
+    "If it is a service, stop it with systemctl. Otherwise it may come back."
+   ],
+   [
+    "Parag",
+    "Plain kill first. Kill 9 is the last step."
+   ],
+   [
+    "Parag",
+    "Save this. Which app took your port?"
+   ]
+  ],
+  "panels": [
+   [
+    0,
+    "error",
+    "App will not start",
+    [
+     "Address already in use"
+    ]
+   ],
+   [
+    1,
+    "term",
+    "Who owns port 8080",
+    [
+     "$ sudo ss -ltnp 'sport = :8080'"
+    ]
+   ],
+   [
+    4,
+    "term",
+    "Stop it safely",
+    [
+     "$ systemctl status <PID>",
+     "$ sudo systemctl stop <name>",
+     "$ sudo kill <PID>"
+    ]
+   ],
+   [
+    7,
+    "ask",
+    "Who took it?",
+    [
+     "nginx",
+     "node",
+     "java"
+    ]
+   ]
+  ]
+ },
+ "6": {
+  "title": "Tue: works manually, not in cron",
+  "cover": [
+   "WORKS BY HAND,",
+   "FAILS IN",
+   "CRON?"
+  ],
+  "keywords": [
+   "cron",
+   "PATH",
+   "log",
+   "full"
+  ],
+  "lines": [
+   [
+    "Meera",
+    "My script works fine. In cron, nothing happens!"
+   ],
+   [
+    "Parag",
+    "Cron gets a very small environment. Its PATH is short."
+   ],
+   [
+    "Parag",
+    "Use full paths for commands and files."
+   ],
+   [
+    "Meera",
+    "How do I see the error?"
+   ],
+   [
+    "Parag",
+    "Send output and errors to a log file."
+   ],
+   [
+    "Parag",
+    "Also, a percent sign in crontab must be escaped."
+   ],
+   [
+    "Parag",
+    "And check the cron log to see if it even started."
+   ],
+   [
+    "Parag",
+    "Save this. What broke your cron job?"
+   ]
+  ],
+  "panels": [
+   [
+    0,
+    "error",
+    "Silent cron job",
+    [
+     "manual run: OK",
+     "cron run: nothing"
+    ]
+   ],
+   [
+    1,
+    "term",
+    "Full path and log",
+    [
+     "$ crontab -e",
+     "0 2 * * * /opt/backup.sh >> /tmp/backup.log 2>&1"
+    ]
+   ],
+   [
+    5,
+    "term",
+    "Percent and cron log",
+    [
+     "date +\\%F",
+     "$ journalctl -u cron"
+    ]
+   ],
+   [
+    7,
+    "ask",
+    "What broke it?",
+    [
+     "PATH",
+     "percent",
+     "permissions"
+    ]
+   ]
+  ]
+ },
+ "7": {
+  "title": "Wed: lost sudo",
+  "cover": [
+   "SUDO",
+   "ACCESS",
+   "GONE?"
+  ],
+  "keywords": [
+   "sudo",
+   "recovery",
+   "group",
+   "console"
+  ],
+  "lines": [
+   [
+    "Meera",
+    "I removed myself from the sudo group. Is the server finished?"
+   ],
+   [
+    "Parag",
+    "No. But you need console access, on a machine you are allowed to fix."
+   ],
+   [
+    "Parag",
+    "On Ubuntu, reboot into recovery mode and open the root shell."
+   ],
+   [
+    "Parag",
+    "Remount the disk as read write."
+   ],
+   [
+    "Parag",
+    "Add your user back to the sudo group, then reboot."
+   ],
+   [
+    "Meera",
+    "And on Red Hat?"
+   ],
+   [
+    "Parag",
+    "The group is called wheel. The boot steps are different."
+   ],
+   [
+    "Parag",
+    "Next time, never use usermod capital G without small a."
+   ],
+   [
+    "Parag",
+    "Save this. Have you ever locked yourself out?"
+   ]
+  ],
+  "panels": [
+   [
+    0,
+    "error",
+    "Locked out",
+    [
+     "user is not in the sudoers file"
+    ]
+   ],
+   [
+    2,
+    "term",
+    "Recovery root shell",
+    [
+     "$ mount -o remount,rw /",
+     "$ usermod -aG sudo yourname",
+     "$ reboot"
+    ]
+   ],
+   [
+    7,
+    "points",
+    "Prevent it",
+    [
+     "usermod -aG, never -G alone",
+     "keep a second admin"
+    ]
+   ],
+   [
+    8,
+    "ask",
+    "Locked out before?",
+    [
+     "yes",
+     "not yet"
+    ]
+   ]
   ]
  }
 }
