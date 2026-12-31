@@ -79,7 +79,7 @@ Layout at zoom 1: screen z 2..6.8, faces near z 0, desk edge z -3.7, captions be
 First look at stills: `RES=40 SAMPLES=3 blender -b --factory-startup -P shared/blender/vN.py -- --at 0.3,5,12`. At least one still per shot, always including frame 1.
 Show the user a still of the characters, and a silent 3 s sample if the motion is new, before the full render: a look change later restarts an hour of work.
 Then `./render.sh N [cover-frame]`. Re-render part of a film with `-- --range 300-420`.
-No GPU: `DEVICE=CPU RES=83 SAMPLES=5`, one process only (two at once are slower): about 5 s a frame on 4 cores, so an hour for a 50 s reel.
+No GPU: `DEVICE=CPU RES=83 SAMPLES=5`, one process only (two at once are slower): about 5 s a frame on 4 cores, so an hour for a 50 s reel. Start one job per film: background jobs are stopped after 2 hours. Finished frames stay, so resume with `--range`.
 Then extract frames across the whole film and look for overlaps, cropped characters, hidden text and missing glyphs.
 Write `out/N/quality-review.md` and say what was not checked (you cannot hear the audio: ask the user to listen).
 
