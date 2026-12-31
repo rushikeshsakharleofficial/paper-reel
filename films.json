@@ -660,5 +660,80 @@
    "आगे से यूज़रमॉड में कैपिटल जी, स्मॉल ए के बिना मत चलाना.",
    "सेव करो. कभी खुद को लॉक आउट किया है?"
   ]
+ },
+ "8": {
+  "title": "dpkg lock",
+  "cover": [
+   "APT",
+   "LOCK",
+   "STUCK?"
+  ],
+  "keywords": [
+   "lock",
+   "nginx",
+   "Claude",
+   "unattended",
+   "wait",
+   "delete"
+  ],
+  "lines": [
+   [
+    "Meera",
+    "Bas nginx install kar doon, phir demo ready."
+   ],
+   [
+    "Meera",
+    "Arre yaar, yeh kya error hai? Parag, ek minute aana."
+   ],
+   [
+    "Parag",
+    "Haan bolo, kya hua?"
+   ],
+   [
+    "Meera",
+    "Apt atak gaya. Lock file delete kar doon?"
+   ],
+   [
+    "Parag",
+    "Arre nahi nahi, ruko. Pehle Claude se check karwate hain."
+   ],
+   [
+    "Parag",
+    "Poora error paste karo, aur bolo, badalne se pehle check kare."
+   ],
+   [
+    "Meera",
+    "Dekho, unattended upgrades ne lock pakda hai."
+   ],
+   [
+    "Parag",
+    "Matlab server khud security updates laga raha hai. Karne do."
+   ],
+   [
+    "Parag",
+    "Yeh command chalao, lock khulne tak wait karegi."
+   ],
+   [
+    "Meera",
+    "Ho gaya! Nginx chal raha hai. Main toh delete karne wali thi."
+   ],
+   [
+    "Parag",
+    "Chalo chai. Waise, tumne kabhi lock file delete ki hai?"
+   ]
+  ],
+  "timing_lines": [
+   "बस एंजिनएक्स इंस्टॉल कर दूं, फिर डेमो रेडी.",
+   "अरे यार, ये क्या एरर है? पराग, एक मिनट आना.",
+   "हां बोलो, क्या हुआ?",
+   "ऐप्ट अटक गया. लॉक फाइल डिलीट कर दूं?",
+   "अरे नहीं नहीं, रुको. पहले क्लॉड से चेक करवाते हैं.",
+   "पूरा एरर पेस्ट करो, और बोलो, बदलने से पहले चेक करे.",
+   "देखो, अनअटेंडेड अपग्रेड्स ने लॉक पकड़ा है.",
+   "मतलब सर्वर खुद सिक्योरिटी अपडेट्स लगा रहा है. करने दो.",
+   "ये कमांड चलाओ, लॉक खुलने तक वेट करेगी.",
+   "हो गया! एंजिनएक्स चल रहा है. मैं तो डिलीट करने वाली थी.",
+   "चलो चाय. वैसे, तुमने कभी लॉक फाइल डिलीट की है?"
+  ]
  }
 }
