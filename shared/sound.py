@@ -84,6 +84,8 @@ def load(path):
     return np.interp(np.arange(0, len(a), w.getframerate() / SR), np.arange(len(a)), a)
 
 def cues(n, T, W):
+    if n == 8:  # one continuous scene: sounds follow the story, not every line
+        return [("warn", T[1][1] - .6), ("tick", T[5][1]), ("whoosh", T[6][1] - .6), ("chime", T[9][1])]
     return [("whoosh", t[1] - .2) for t in T[1:]]  # add your own (name from FX, seconds) pairs per film
 
 

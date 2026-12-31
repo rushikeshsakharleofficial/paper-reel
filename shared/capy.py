@@ -33,9 +33,10 @@ if __name__ == "__main__":
                          capture_output=True, check=True).stdout
     frames = np.frombuffer(raw, np.uint8).reshape(-1, H, W)
     path = f"shared/audio/v{n}.caps.json"
+    spec = json.load(open("films.json"))[str(n)]
     caps = json.load(open(path))
     for turn, (_, a, b) in enumerate(json.load(open(f"shared/audio/v{n}.turns.json"))):
-        y = pick(frames[int(a * 15):int(b * 15) + 1:4] if int(a * 15) < len(frames) else frames[-1:])
+        y = spec.get("caption_y") or pick(frames[int(a * 15):int(b * 15) + 1:4] if int(a * 15) < len(frames) else frames[-1:])
         for c in caps:
             if c["turn"] == turn:
                 c["y"] = y
