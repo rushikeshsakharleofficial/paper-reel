@@ -1,4 +1,4 @@
-"""Film 9: root and GRUB passwords both gone, rescued from the install ISO. Night shift in the server room."""
+"""Film 9: root and GRUB passwords both gone, rescued from the install ISO. In the server room, in the house colours."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from stage import *
@@ -9,7 +9,7 @@ at = story.at
 
 def build(cam):
     blink = server_room()
-    desk("#3d4a78", "#222b4a", "#1a2140")
+    desk()
     keyboard(-2.05)
     me = Person("Meera", (-2.05, 0, BASE), BIG)
     pa = Person("Parag", (8, 0, BASE), BIG)
@@ -42,13 +42,13 @@ def build(cam):
     stop = sticker(["RUKO!"], "red", "white", (2.35, -.3, 3.0), 2.7, .8, -7)
     quiz = sticker(["DISK ENCRYPTED?", "YES / NO"], "amber", "ink", (0, -.3, 3.5), 6.4, .72, -2)
     lock, arch = padlock(1.0, "amber", "GRUB", (2.75, -.3, 3.45))
-    stick = usb(pa.arms[0]["wr"], (0, .06, -.62))
+    stick = usb(pa.arms[0]["wr"], (0, .06, -.8))
     stick.rotation_euler.y = math.pi
 
     enc = at("encryption", 13)
     me.face_keys = [(0, "panic"), (T[1], "worried"), (T[2] + .4, "sad"), (T[3], "annoyed"), (T[4] + .3, "doubt"), (iso, "happy"), (T[5], "calm"), (opt, "think"), (T[6], "laugh"), (at("passwd", 6), "happy"),
                     (warn + .15, "shock"), (warn + 2.2, "worried"), (T[8], "think"), (root + .9, "happy"), (T[9], "doubt"), (T[10], "think"), (T[11] + 1.6, "worried"), (T[12], "laugh"), (wait, "shock"), (wait + 1.0, "worried"), (T[13] + .8, "relief"), (enc, "happy")]
-    me.arm_keys = ([(0, "cheek"), (grub - .1, "head"), (T[1], "rest"), (T[1] + .5, "shrug"), (T[2], "desk"), (T[3], "out"), (T[3] + 1.5, "facepalm"), (T[4] + .3, "chin"), (T[5], "type"), (T[6], "fist"), (at("passwd", 6), "type"), (warn + .1, "stop"), (warn + 2.4, "desk"), (T[8] + .2, "type"), (T[9], "chin"), (T[10] + .2, "type"), (T[12], "fist"), (wait, "cheek"), (T[13] + .8, "self"), (enc, "desk")],
+    me.arm_keys = ([(0, "cheek"), (grub - .1, "head"), (T[1], "rest"), (T[1] + .5, "shrug"), (T[2], "desk"), (T[3], "screen"), (T[3] + 1.5, "facepalm"), (T[4] + .3, "chin"), (T[5], "type"), (T[6], "fist"), (at("passwd", 6), "type"), (warn + .1, "stop"), (warn + 2.4, "desk"), (T[8] + .2, "type"), (T[9], "chin"), (T[10] + .2, "type"), (T[12], "fist"), (wait, "cheek"), (T[13] + .8, "self"), (enc, "desk")],
                    [(0, "cheek"), (grub - .1, "head"), (T[1], "rest"), (T[1] + .5, "shrug"), (T[2], "desk"), (T[4] + .3, "across"), (T[5], "type"), (T[6], "fist"), (at("passwd", 6), "type"), (warn + .1, "stop"), (warn + 2.4, "desk"), (T[8] + .2, "type"), (T[9], "across"), (T[10] + .2, "type"), (T[12], "fist"), (wait, "cheek"), (T[13] + .8, "desk")])
     toP, up, cam_ = (.9, .1), (.5, 1), (0, 0)
     me.look_keys = [(0, cam_), (grub, up), (T[1], (1, .3)), (T[3], up), (T[3] + 1.2, toP), (T[5], (0, -.8)), (opt, up), (T[6], up), (T[6] + 1.2, toP), (T[8] + .2, (0, -.8)), (root + .8, up), (T[9], toP), (T[10] + .2, (0, -.8)), (T[11], toP), (T[12], up), (wait, cam_), (T[13], toP), (enc, cam_)]

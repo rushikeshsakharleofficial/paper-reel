@@ -55,6 +55,7 @@ Acting rules:
 - One cutaway metaphor per film when it makes the idea physical (SELinux label = ID card at the guard's gate).
 - Held props: parent to `person.arms[i]["wr"]`; cups must be counter-rotated to stay level.
 
+House colours (keep them in every film): `wall()` and `desk()` defaults from `stage.py`, navy screens, mint for Meera, amber for Parag, red only for errors and "ruko".
 Layout at zoom 1: screen z 2..6.8, faces near z 0, desk edge z -3.7, captions below (`"caption_y": 1440`). People at x = -2.05 and 2.15, scale 1.28. Terminal lines: 28 characters at most.
 - Animation is 15 fps. Keep faces and hands inside the frame; never shrink people to fit.
 - Without `caption_y`, `shared/capy.py` picks the emptiest height per turn.

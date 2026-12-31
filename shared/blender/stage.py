@@ -42,14 +42,19 @@ def camera(cam, cues, t):
     cam.look((x + .03 * math.sin(t * .7), 0, z + .02 * math.sin(t * .9)), zm * (1 + .006 * (t - a)), yaw=.6 * math.sin(t * .4))
 
 # ---------------------------------------------------------------- sets
+WALL, PANEL, RAIL = "#d9cbb0", "#c49a6c", "#8a5a3b"  # house colours: every film uses this wall and the brown desk
+
+def wall():
+    rect(60, 60, WALL, (0, 8, 0), r=.1, depth=.1)
+    rect(60, 6.4, PANEL, (0, 7.8, -3.2), depth=.08, r=.02)
+    rect(60, .16, RAIL, (0, 7.7, .02), depth=.12, r=.02)
+
 def server_room():
-    """Night shift. Returns blink(t)."""
-    rect(60, 60, "#18213d", (0, 8, 0), r=.1, depth=.1)
-    for x in range(-6, 7, 2):
-        rect(.06, 30, "#121a31", (x, 7.9, 0), depth=.05, r=.02)
+    """Two racks and a cable tray against the house wall. Returns blink(t)."""
+    wall()
     leds = []
     rnd = random.Random(4)
-    for x in (-4.6, -1.55, 1.55, 4.6):
+    for x in (0, -5.6, 5.6):
         rect(2.85, 13.5, "#0f1528", (x, 4, 1.0), depth=.4, r=.12)
         rect(2.6, 13.2, "#26304f", (x, 3.75, 1.0), depth=.1, r=.08)
         for k in range(17):
@@ -62,17 +67,13 @@ def server_room():
     for i, c in enumerate(("amber", "blue", "mintd", "red")):  # cable tray
         pts = [(-6 + .5 * j, 7.35 - .13 * i + .16 * math.sin(j * .9 + i)) for j in range(25)]
         flat(band(pts, lambda u: .055), c, 3.2, None, .08)
-    w = bpy.context.scene.world.node_tree.nodes["Background"].inputs
-    w["Color"].default_value, w["Strength"].default_value = (*lin("#aebcf0"), 1), .5
     def blink(t):
         for o, p, s in leds:
             o.hide_render = math.sin(t * s + p) < -.55
     return blink
 
 def day_office():
-    rect(60, 60, "#e8d3b0", (0, 8, 0), r=.1, depth=.1)
-    rect(60, 6.4, "#cf9f72", (0, 7.8, -3.2), depth=.08, r=.02)
-    rect(60, .16, "#b7855a", (0, 7.7, .02), depth=.12, r=.02)
+    wall()
     rect(4.2, 2.0, "white", (-2.0, 7.0, .9), r=.08, depth=.2)  # window
     rect(3.9, 1.75, "#8fc9ea", (-2.0, 6.85, .9), r=.04, depth=.1)
     for x, h in ((-3.5, .7), (-2.9, 1.1), (-2.2, .8), (-1.5, 1.3), (-.8, .6)):
@@ -81,11 +82,6 @@ def day_office():
     rect(3.0, .14, "brown", (3.0, 6.4, .35), depth=.5, r=.03)  # shelf with books
     for i, (h, c) in enumerate(((.9, "red"), (.75, "mintd"), (1.0, "blue"), (.8, "amber"), (.95, "violet"), (.7, "red"))):
         rect(.26, h, c, (2.0 + i * .3, 6.2, .42 + h / 2), depth=.3, r=.03)
-    disc(.62, "ink", (0, 6.6, 7.4)); disc(.53, "white", (0, 6.45, 7.4))
-    rect(.05, .34, "ink", (0, 6.3, 7.55), depth=.03); rect(.26, .05, "ink", (.12, 6.3, 7.4), depth=.03)
-    for x in (-3.3, 3.3):  # pendant lamps
-        rect(.04, 2, "ink", (x, 5, 8.3), depth=.04, r=.01)
-        poly([(x - .55, 7.2), (x + .55, 7.2), (x + .2, 7.7), (x - .2, 7.7)], "red", (0, 5, 0), depth=.3)
     for a in range(-3, 4):  # plant between the two people
         flat(spline([(0, 0), (.16, .6), (.05, 1.3), (-.1, .6)], 5), "mintd" if a % 2 else "#2f7f5f", 3 - abs(a) * .02, None, .06).rotation_euler.y = a * .3
     for o in bpy.context.scene.objects[-7:]:
@@ -93,7 +89,7 @@ def day_office():
     rect(.7, .8, "amberd", (0, 2.8, -2.8), depth=.4, r=.08)
     return lambda t: None
 
-def desk(color="#7a4d31", front="#5b3823", grain="#4a2c1b"):
+def desk(color="brown", front="#6b4530", grain="#553422"):
     rect(14, .34, color, (0, -1.0, -3.88), depth=1.5, r=.06)
     rect(14, 7, front, (0, -.9, -7.5), depth=1.2, r=.02)
     for z in (-4.9, -6.1, -7.3):
@@ -121,8 +117,8 @@ def usb(parent=None, loc=(0, 0, 0)):
     rect(.42, .36, "grey", (0, 0, .68), parent=g, depth=.12, r=.03)
     for x in (-.1, .1):
         rect(.08, .09, "ink", (x, -.08, .72), parent=g, depth=.03, r=.01)
-    label("RHEL", .2, "white", (0, -.1, .16), g)
-    label("ISO", .24, "white", (0, -.1, -.14), g)
+    label("RHEL", .2, "white", (0, -.1, .3), g)
+    label("ISO", .24, "white", (0, -.1, .04), g)
     return g
 
 def padlock(s, color, tag, loc, parent=None):

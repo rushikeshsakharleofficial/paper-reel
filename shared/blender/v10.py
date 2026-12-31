@@ -88,13 +88,13 @@ def build(cam):
                   (T[13] - .1, [("web01 login: root", "cream", 0, 0), ("Password: " + dots, "cream", 0, 0), ("[root@web01 ~]# ", "mint", .2, 1)]),
                   (T[14], [("[root@web01 ~]# getenforce", "cream", .2, 1), ("Enforcing", "mint", 1.6, 0)])]
     miss = sticker(["LABEL GAYAB!"], "red", "white", (1.0, -.3, 2.75), 5.2, .72, 4)
-    hands = sticker(["MAT CHHUO!"], "red", "white", (0, -.3, 3.6), 5.2, .85, -5)
+    hands = sticker(["MAT CHHUO!"], "red", "white", (0, -.3, 3.2), 6.3, .85, -5)
     quiz = sticker(["SELINUX OFF KIYA?", "SACH BATAO"], "amber", "ink", (0, -.3, 3.2), 7.0, .68, -2)
     end = at("disable", 14) - .3
     off, back_ = T[8], T[8] + 1.35  # office cut for "arre nahi", then the gate again
 
     me.face_keys = [(0, "annoyed"), (inc - .1, "shock"), (inc + .4, "angry"), (chk + .2, "annoyed"), (chk + 1.7, "panic"), (T[2], "sad"), (T[3], "doubt"), (lab, "shock"), (T[5], "think"), (T[5] + 1.7, "shock"), (T[9], "calm"), (touch, "doubt"), (T[10], "happy"), (T[11] - .4, "worried"), (T[11] + .1, "panic"), (T[12] + .1, "shock"), (T[12] + 1.2, "worried"), (T[13] - .1, "laugh"), (T[14], "happy"), (end, "smug")]
-    me.arm_keys = ([(0, "out"), (inc, "fist"), (chk, "out"), (chk + 1.7, "head"), (T[2], "desk"), (lab, "cheek"), (T[5], "chin"), (T[9], "type"), (T[10] + 1.4, "desk"), (T[11], "out"), (T[12], "stop"), (T[12] + 1.4, "desk"), (T[13], "fist"), (T[13] + 1.8, "one"), (T[14] + .5, "desk"), (end + .4, "shrug")],
+    me.arm_keys = ([(0, "screen"), (inc, "fist"), (chk, "screen"), (chk + 1.7, "head"), (T[2], "desk"), (lab, "cheek"), (T[5], "chin"), (T[9], "type"), (T[10] + 1.4, "desk"), (T[11], "screen"), (T[12], "stop"), (T[12] + 1.4, "desk"), (T[13], "fist"), (T[13] + 1.8, "one"), (T[14] + .5, "desk"), (end + .4, "shrug")],
                    [(0, "hip"), (inc, "fist"), (chk, "hip"), (chk + 1.7, "head"), (T[2], "desk"), (lab, "cheek"), (T[5], "across"), (T[9], "type"), (T[10] + 1.4, "desk"), (T[11] + .3, "cheek"), (T[12], "stop"), (T[12] + 1.4, "desk"), (T[13], "fist"), (T[13] + 1.8, "hip"), (T[14] + .5, "desk"), (end + .4, "shrug")])
     toP, up, cam_ = (.9, .1), (.5, 1), (0, 0)
     me.look_keys = [(0, cam_), (inc - .8, up), (inc + .4, cam_), (chk, up), (chk + 1.7, cam_), (T[2], toP), (lab, up), (T[5], toP), (T[5] + 1.7, up), (T[9], (0, -.8)), (touch, up), (T[10] + 1.4, up), (T[11] + .3, toP), (T[13], up), (T[13] + 1.0, cam_), (T[14], toP), (end + .3, cam_)]
