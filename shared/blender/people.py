@@ -18,6 +18,10 @@ def spline(pts, n=6):
                                    + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3) for j in (0, 1)))
     return out
 
+def curve(pts, n=5):
+    """Smooth open line through points."""
+    return spline([pts[0]] + pts + [pts[-1]], n)[n:n * len(pts) + 1]
+
 def sym(half, n=6):
     """Closed outline from the right half only, listed bottom to top."""
     return spline(half + [(-x, z) for x, z in reversed(half) if x > 1e-6], n)
@@ -110,7 +114,7 @@ ARMS = dict(
     offer=((1.4, 1.1), (1.75, 1.75), 100, "flat", -1))
 
 LOOKS = dict(
-    Meera=dict(skin="#cf9468", shade="#b27a50", lip="#b14f4a", blush="#ee7f78", hair="#33211a", brow="#5a3a2a", shine="#5e4033", top="mint", topd="#2fae8a", iris="#6b3f22", lash=.075, eye=1.34, sep=.31, eyez=0, mouth=.8, shoulder=.77),
+    Meera=dict(skin="#efc6a4", shade="#d39c78", lip="#c4595a", blush="#f28f86", hair="#b14d26", brow="#8f4526", shine="#dc7d43", freckle="#c98a62", nail="#e88f93", top="mint", topd="#2fae8a", iris="#4f8fb5", lash=.075, eye=1.34, sep=.31, eyez=0, mouth=.8, shoulder=.77),
     Parag=dict(skin="#a9714d", shade="#8c5938", lip="#8a4a3c", blush="#bd6a4c", hair="#1f1713", brow="#2b1c14", shine="#3b2c24", top="amber", topd="amberd", iris="#3a2415", lash=.03, eye=1, sep=.27, eyez=.07, mouth=1, shoulder=.86),
     Guard=dict(skin="#b87f58", shade="#996443", lip="#8f5040", blush="#c9745a", hair="#1f1713", brow="#2b1c14", shine="#3b2c24", top="#33508f", topd="#25396b", iris="#3a2415", lash=.03, eye=1, sep=.27, eyez=.07, mouth=1, shoulder=.86))
 
@@ -142,13 +146,13 @@ class Hand:
             b = empty((0, -.006, -l * .55), a)
             limb(l * .45, w * .97, w * .82, skin, b, depth=.08)
             flat([(-.034, -.012), (.034, -.012), (.03, .006), (-.03, .006)], shade, -.05, b)
-            nail = flat(spline([(-.026, -l * .45 + .045), (.026, -l * .45 + .045), (.027, -l * .45 - .005), (0, -l * .45 - .03), (-.027, -l * .45 - .005)], 3), "#f0c9ad", -.05, b)
+            nail = flat(spline([(-.026, -l * .45 + .045), (.026, -l * .45 + .045), (.027, -l * .45 - .005), (0, -l * .45 - .03), (-.027, -l * .45 - .005)], 3), look.get("nail", "#f0c9ad"), -.05, b)
             self.f.append((a, b, nail))
         a = empty((.13, -.03, -.1), g)
         limb(.2, .068, .06, skin, a, depth=.09)
         b = empty((0, -.006, -.2), a)
         limb(.13, .06, .05, skin, b, depth=.09)
-        nail = flat(spline([(-.03, -.085), (.03, -.085), (.03, -.14), (0, -.165), (-.03, -.14)], 3), "#f0c9ad", -.055, b)
+        nail = flat(spline([(-.03, -.085), (.03, -.085), (.03, -.14), (0, -.165), (-.03, -.14)], 3), look.get("nail", "#f0c9ad"), -.055, b)
         self.f.append((a, b, nail))
 
     def pose(self, fingers, palm, wiggle=0, t=0):
@@ -275,12 +279,9 @@ class Person:
             if soft:
                 disc(.055, "amber", (sx * .71, -.13, -.25), depth=.04, parent=self.back)
         if soft:
-            poly(sym([(0, -.55), (.5, -.5), (.76, -.05), (.76, .5), (.45, .92), (0, 1.03)]), hair, (0, .06, 0), parent=self.back, depth=.14)
-            poly(spline([(-.4, 1.12), (0, .9), (.4, 1.12), (.42, 1.46), (.2, 1.66), (0, 1.62), (-.22, 1.67), (-.42, 1.44)]), hair, (.12, .02, 0), parent=self.back, depth=.16)
-            for r in (.24, .14):
-                flat(band([(.12 + r * math.cos(a / 5), 1.24 + r * math.sin(a / 5)) for a in range(2, 24)], lambda u: .016), shine, -.08, self.back)
-            for i in range(5):  # scrunchie
-                disc(.085, "#f2888a" if i % 2 else "#e56f78", (.12 + (i - 2) * .11, -.08 - .01 * (i % 2), .99 - .02 * abs(i - 2)), depth=.06, parent=self.back)
+            poly(sym([(0, -1.55), (.45, -1.6), (.8, -1.45), (1.0, -1.05), (.88, -.65), (.98, -.2), (.86, .35), (.62, .86), (.3, 1.06), (0, 1.1)]), hair, (0, .06, 0), parent=self.back, depth=.14)
+            for sx in (-1, 1):
+                flat(band([(sx * .8, .1), (sx * .9, -.25), (sx * .78, -.65), (sx * .88, -1.1)], lambda u: .018 * math.sin(math.pi * u) + .003), shine, -.03, self.back)
             jaw = [(0, -.71), (.24, -.685), (.5, -.5), (.68, -.12), (.66, .36), (.46, .72), (0, .84)]
         else:
             jaw = [(0, -.84), (.32, -.79), (.55, -.5), (.64, -.05), (.64, .4), (.46, .72), (0, .84)]
@@ -296,6 +297,10 @@ class Person:
                 k = 1 if kind == "Parag" else 1.35
                 flat(spline([(sx * .01, -.235), (sx * .14, -.225 * 1), (sx * .27 * k, -.33 * (1 if k == 1 else .85)), (sx * .13, -.29 * k ** .3), (sx * .01, -.3)], 4), hair, -.075, f, .03)
         self.cheeks = [disc(.15 if soft else .13, L["blush"], (sx * (.45 if soft else .4), -.012, -.29 if soft else -.23), depth=.015, sz=.7, parent=f, bevel=False) for sx in (-1, 1)]
+        if "freckle" in L:
+            for x, z in ((.3, -.2), (.38, -.13), (.46, -.19), (.4, -.24), (.53, -.13), (.24, -.13), (.09, -.1)):
+                for sx in (-1, 1):
+                    disc(.014, L["freckle"], (sx * x + .01 * sx * (z * 10 % 2), -.026, z - (.012 if sx > 0 else 0)), depth=.008, parent=f, bevel=False)
         # nose
         self.nose = empty((0, -.03, -.17 if soft else -.1), f)
         self.nose.scale = (.55, 1, .55) if soft else (1, 1, 1)
@@ -323,11 +328,15 @@ class Person:
         if soft:
             poly(spline([(-.66, .02), (-.7, .45), (-.45, .86), (0, .95), (.45, .86), (.7, .45), (.66, .02), (.6, .34), (.44, .58), (.18, .7), (0, .76), (-.18, .7), (-.44, .58), (-.6, .34)]), hair, (0, -.13, 0), parent=h, depth=.07)
             for pts in ([(.12, .84), (.34, .74), (.55, .52)], [(.05, .92), (.3, .86), (.52, .7)], [(-.12, .84), (-.34, .74), (-.55, .52)]):
-                flat(band(pts, lambda u: .014 * math.sin(math.pi * u) + .003), shine, -.172, h)
-            for sx in (-1, 1):  # soft curls beside the cheeks
-                flat(band([(sx * .63, .3), (sx * .71, 0), (sx * .68, -.3), (sx * .74, -.55), (sx * .66, -.7), (sx * .58, -.64)], lambda u: .055 * (1 - u) + .008), hair, -.15, h, .04)
+                flat(band(curve(pts), lambda u: .014 * math.sin(math.pi * u) + .003), shine, -.172, h)
+            for sx in (-1, 1):  # wavy locks falling over the shoulders
+                lock = [(sx * .6, .42), (sx * .75, .05), (sx * .7, -.4), (sx * .82, -.8), (sx * .72, -1.2), (sx * .8, -1.55), (sx * .7, -1.8)]
+                pts = curve(lock)
+                flat(band(pts, lambda u: .16 * min(1, .35 + 2.2 * u) * min(1, (1.02 - u) * 2.6)), hair, -.2, h, .06)
+                for dx in (-.05, .05):
+                    flat(band([(x + dx, z) for x, z in pts[5:25]], lambda u: .013 * math.sin(math.pi * u) + .002), shine, -.236, h, .01)
             for pts in ([(-.04, .86), (-.2, .74), (-.38, .58), (-.52, .4)], [(.02, .86), (.2, .76), (.38, .6), (.53, .4)]):  # swept fringe
-                flat(band(pts, lambda u: .075 * (1 - u) + .006), hair, -.168, h, .03)
+                flat(band(curve(pts), lambda u: .07 * (1 - u) + .006), hair, -.168, h, .03)
             fl = empty((-.56, -.2, .62), h)
             for i in range(5):
                 q = 2 * math.pi * i / 5 + .3
