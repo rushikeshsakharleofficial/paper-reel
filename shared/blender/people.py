@@ -57,7 +57,7 @@ def _f(**k):
     d.update(k)
     return d
 FACES = dict(
-    calm=_f(), happy=_f(squint=.45, bi=.07, bm=.07, bo=-.02, curve=1, wide=1.2, open=.12, blush=1),
+    calm=_f(), happy=_f(squint=.45, bi=.02, bm=.08, bo=0, curve=1, wide=1.2, open=.12, blush=1),
     laugh=_f(eye=.3, squint=.7, bi=.12, bm=.11, bo=-.02, curve=1.1, wide=1.3, open=.75, blush=1, tilt=.08, lift=.08),
     relief=_f(eye=.45, squint=.2, bi=.1, bm=.04, bo=-.04, curve=.8, wide=1.1, open=.2, blush=.8, tilt=-.08),
     worried=_f(eye=1.1, bi=.13, bm=.03, bo=-.07, curve=-.7, wide=.9, open=.05, blush=.2, sweat=.6, lift=.05),
@@ -109,9 +109,9 @@ ARMS = dict(
     offer=((1.4, 1.1), (1.75, 1.75), 100, "flat", -1))
 
 LOOKS = dict(
-    Meera=dict(skin="#cf9468", shade="#b27a50", lip="#b14f4a", blush="#e0795f", hair="#2a1c17", shine="#4c342a", top="mint", topd="#2fae8a", iris="#5b3620", lash=.05),
-    Parag=dict(skin="#a9714d", shade="#8c5938", lip="#8a4a3c", blush="#bd6a4c", hair="#1f1713", shine="#3b2c24", top="amber", topd="amberd", iris="#3a2415", lash=.03),
-    Guard=dict(skin="#b87f58", shade="#996443", lip="#8f5040", blush="#c9745a", hair="#1f1713", shine="#3b2c24", top="#33508f", topd="#25396b", iris="#3a2415", lash=.03))
+    Meera=dict(skin="#cf9468", shade="#b27a50", lip="#b14f4a", blush="#e0795f", hair="#2a1c17", brow="#4a2f22", shine="#4c342a", top="mint", topd="#2fae8a", iris="#5b3620", lash=.05),
+    Parag=dict(skin="#a9714d", shade="#8c5938", lip="#8a4a3c", blush="#bd6a4c", hair="#1f1713", brow="#2b1c14", shine="#3b2c24", top="amber", topd="amberd", iris="#3a2415", lash=.03),
+    Guard=dict(skin="#b87f58", shade="#996443", lip="#8f5040", blush="#c9745a", hair="#1f1713", brow="#2b1c14", shine="#3b2c24", top="#33508f", topd="#25396b", iris="#3a2415", lash=.03))
 
 def mix_keys(keys, t, table, dur):
     """Value of a key list [(time, name)] at t: (from, to, progress), eased with a small overshoot."""
@@ -290,7 +290,7 @@ class Person:
             for sx in (-1, 1):
                 k = 1 if kind == "Parag" else 1.35
                 flat(spline([(sx * .01, -.235), (sx * .14, -.225 * 1), (sx * .27 * k, -.33 * (1 if k == 1 else .85)), (sx * .13, -.29 * k ** .3), (sx * .01, -.3)], 4), hair, -.075, f, .03)
-        self.cheeks = [disc(.13, L["blush"], (sx * .4, -.012, -.17), depth=.015, sz=.7, parent=f, bevel=False) for sx in (-1, 1)]
+        self.cheeks = [disc(.13, L["blush"], (sx * .4, -.012, -.23), depth=.015, sz=.7, parent=f, bevel=False) for sx in (-1, 1)]
         # nose
         self.nose = empty((0, -.03, -.1), f)
         flat(band([(-.05, .2), (-.065, .06), (-.09, -.03)], lambda u: .012), shade, 0, self.nose)
@@ -304,17 +304,17 @@ class Person:
             e = empty((sx * .27, -.02, .07), f)
             self.eyes.append(dict(sx=sx, g=e, white=flat(ph(26), "white", 0, e), iris=flat(ph(20), L["iris"], -.02, e), pupil=flat(ph(16), "#120c09", -.035, e),
                                   glint=flat(ph(10), "white", -.05, e, glow=.4), lash=flat(ph(26), "#1c120d", -.05, e), crease=flat(ph(26), shade, -.012, e),
-                                  low=flat(ph(26), shade, -.03, e), brow=flat(ph(26), hair, -.06, e, .03)))
+                                  low=flat(ph(26), shade, -.03, e), brow=flat(ph(26), L["brow"], -.115, e, .03)))
         m = self.mouth = empty((0, -.045, -.44), f)
         self.m = dict(hole=flat(ph(34), "#3a1512", 0, m), tongue=flat(ph(34), "#c9584f", -.012, m), teeth=flat(ph(34), "#fbf6ec", -.022, m),
                       gap=flat(ph(26), "#b9aa98", -.034, m, .01), up=flat(ph(34), L["lip"], -.036, m), down=flat(ph(34), L["lip"], -.036, m))
         for o in f.children_recursive:
             o.visible_shadow = False  # face layers are paint-thin; their shadows would read as dirt
-        self.lines = [flat(band([(-.2 + .4 * i / 8, z + .025 * math.sin(math.pi * i / 8)) for i in range(9)], lambda u: .012 * math.sin(math.pi * u) + .002), shade, -.012, f) for z in (.46, .53)]
+        self.lines = [flat(band([(-.2 + .4 * i / 8, z + .025 * math.sin(math.pi * i / 8)) for i in range(9)], lambda u: .012 * math.sin(math.pi * u) + .002), shade, -.012, f) for z in (.52, .58)]
         self.drop = poly(spline([(0, .13), (.05, .0), (0, -.06), (-.05, .0)], 4), "#8fd0ee", (.52, -.1, .3), depth=.04, parent=h)
         # hair in front
         if soft:
-            poly(spline([(-.66, .02), (-.7, .45), (-.45, .86), (0, .95), (.45, .86), (.7, .45), (.66, .02), (.58, .3), (.42, .5), (.1, .62), (-.1, .74), (-.34, .5), (-.56, .3)]), hair, (0, -.13, 0), parent=h, depth=.07)
+            poly(spline([(-.66, .02), (-.7, .45), (-.45, .86), (0, .95), (.45, .86), (.7, .45), (.66, .02), (.6, .34), (.46, .55), (.16, .67), (-.06, .73), (-.32, .6), (-.56, .34)]), hair, (0, -.13, 0), parent=h, depth=.07)
             for pts in ([(-.1, .8), (.18, .74), (.44, .6), (.6, .36)], [(-.02, .88), (.28, .82), (.5, .68)], [(-.2, .82), (-.42, .68), (-.58, .44)]):
                 flat(band(pts, lambda u: .014 * math.sin(math.pi * u) + .003), shine, -.172, h)
             for sx in (-1, 1):
@@ -325,7 +325,7 @@ class Person:
                 flat(band([(sx * .52, .1), (sx * .68, .12)], lambda u: .016), "#d8a13a", -.1, f, .03)
             flat(band([(-.03, .1), (0, .12), (.03, .1)], lambda u: .017), "#d8a13a", -.1, f, .03)
         elif kind == "Parag":
-            poly(spline([(-.66, .0), (-.72, .45), (-.55, .85), (-.15, 1.08), (.35, 1.1), (.66, .85), (.72, .45), (.66, .0), (.58, .34), (.46, .56), (.1, .6), (-.25, .52), (-.5, .5), (-.58, .3)]), hair, (0, -.13, 0), parent=h, depth=.09)
+            poly(spline([(-.66, .0), (-.72, .45), (-.55, .85), (-.15, 1.08), (.35, 1.1), (.66, .85), (.72, .45), (.66, .0), (.59, .38), (.47, .6), (.1, .66), (-.25, .6), (-.5, .56), (-.59, .36)]), hair, (0, -.13, 0), parent=h, depth=.09)
             for pts in ([(-.45, .66), (-.2, .86), (.2, .93), (.5, .8)], [(-.3, .62), (0, .76), (.3, .76)], [(-.55, .72), (-.35, .94), (-.05, 1.0)]):
                 flat(band(pts, lambda u: .016 * math.sin(math.pi * u) + .003), shine, -.182, h)
         else:
@@ -365,14 +365,14 @@ class Person:
         reshape(e["crease"], band([(x * 1.02, up(x) + .045 + .02 * hump(x)) for x in xs], lambda u: .009 * math.sin(math.pi * u) + .001))
         reshape(e["low"], band([(x, dn(x)) for x in xs], lambda u: .007))
         lift = f["asym"] * (1 if sx > 0 else -.35)
-        a, b, c = (.335 + f["bi"] + lift * .6, .36 + f["bm"] + lift, .3 + f["bo"] + lift * .8)
+        a, b, c = (.325 + .8 * f["bi"] + lift * .6, .355 + .8 * f["bm"] + lift, .3 + .8 * f["bo"] + lift * .8)
         pts = []
         for i in range(n):
             u = i / (n - 1)
             z = a * (1 - u) * (1 - 2 * u) + 4 * b * u * (1 - u) + c * u * (2 * u - 1)  # through inner, middle, outer
             pts.append((sx * (-.15 + .36 * u), z))
         thick = .032 if self.kind == "Meera" else .042
-        reshape(e["brow"], band(pts, lambda u: thick * (1 - .75 * u) + .004), .03)
+        reshape(e["brow"], band(pts, lambda u: thick * (1 - .7 * u) * min(1, .4 + 5 * u) + .003), .03)
 
     def _mouth(self, f, op, wd):
         n = 17
