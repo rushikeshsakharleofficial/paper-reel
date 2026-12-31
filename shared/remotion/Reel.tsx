@@ -107,7 +107,7 @@ export const Cover: React.FC<{data: VideoData}> = ({data}) => (
         <div key={l} style={{font: `900 ${data.cover.size}px/1.08 Fraunces`, color: i === data.cover.hot ? "#c2402c" : navy}}>{l}</div>
       ))}
     </div>
-    <div style={{position: "absolute", top: 80, left: 0, right: 0, display: "flex", justifyContent: "center"}}>
+    <div style={{position: "absolute", top: 1250, left: 0, right: 0, display: "flex", justifyContent: "center"}}>
       <div style={{background: mint, color: navy, font: "800 34px Inter", padding: "12px 26px", borderRadius: 10}}>{data.cover.tag}</div>
     </div>
   </AbsoluteFill>

@@ -11,7 +11,7 @@ for n in done:
     w = wave.open(f"shared/audio/v{n}.wav")
     stills = round((w.getnframes() / w.getframerate() + .5) * 15)  # same length as the Blender render
     c = F[n]["cover"]
-    cover = {"lines": c, "hot": len(c) - 1, "size": int(min(140, 1500 / max(map(len, c)))), "tag": F[n]["title"].upper()}
+    cover = {"lines": c, "hot": len(c) - 1, "size": int(min(120, 1120 / max(map(len, c)))), "tag": F[n]["title"].upper()}
     words = "|".join(F[n].get("keywords", [])) or "(?!)"
     out.append(f"  {{n: {n}, caps: c{n}, stills: {stills}, seconds: {stills} / 15, keywords: /{words}/i, overlays: [], cover: {json.dumps(cover)}}},")
 open("shared/remotion/data.ts", "w").write("\n".join(out + ["];", ""]))
