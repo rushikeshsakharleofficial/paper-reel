@@ -57,7 +57,7 @@ def _f(**k):
     d.update(k)
     return d
 FACES = dict(
-    calm=_f(), happy=_f(squint=.45, bi=.02, bm=.08, bo=0, curve=1, wide=1.2, open=.12, blush=1),
+    calm=_f(), happy=_f(eye=1.05, squint=.3, bi=.02, bm=.08, bo=0, curve=1, wide=1.2, open=.12, blush=1),
     laugh=_f(eye=.3, squint=.7, bi=.12, bm=.11, bo=-.02, curve=1.1, wide=1.3, open=.75, blush=1, tilt=.08, lift=.08),
     relief=_f(eye=.45, squint=.2, bi=.1, bm=.04, bo=-.04, curve=.8, wide=1.1, open=.2, blush=.8, tilt=-.08),
     worried=_f(eye=1.1, bi=.13, bm=.03, bo=-.07, curve=-.7, wide=.9, open=.05, blush=.2, sweat=.6, lift=.05),
@@ -110,9 +110,9 @@ ARMS = dict(
     offer=((1.4, 1.1), (1.75, 1.75), 100, "flat", -1))
 
 LOOKS = dict(
-    Meera=dict(skin="#cf9468", shade="#b27a50", lip="#b14f4a", blush="#e0795f", hair="#2a1c17", brow="#4a2f22", shine="#4c342a", top="mint", topd="#2fae8a", iris="#5b3620", lash=.05),
-    Parag=dict(skin="#a9714d", shade="#8c5938", lip="#8a4a3c", blush="#bd6a4c", hair="#1f1713", brow="#2b1c14", shine="#3b2c24", top="amber", topd="amberd", iris="#3a2415", lash=.03),
-    Guard=dict(skin="#b87f58", shade="#996443", lip="#8f5040", blush="#c9745a", hair="#1f1713", brow="#2b1c14", shine="#3b2c24", top="#33508f", topd="#25396b", iris="#3a2415", lash=.03))
+    Meera=dict(skin="#cf9468", shade="#b27a50", lip="#b14f4a", blush="#ee7f78", hair="#33211a", brow="#5a3a2a", shine="#5e4033", top="mint", topd="#2fae8a", iris="#6b3f22", lash=.075, eye=1.34, sep=.31, eyez=0, mouth=.8, shoulder=.77),
+    Parag=dict(skin="#a9714d", shade="#8c5938", lip="#8a4a3c", blush="#bd6a4c", hair="#1f1713", brow="#2b1c14", shine="#3b2c24", top="amber", topd="amberd", iris="#3a2415", lash=.03, eye=1, sep=.27, eyez=.07, mouth=1, shoulder=.86),
+    Guard=dict(skin="#b87f58", shade="#996443", lip="#8f5040", blush="#c9745a", hair="#1f1713", brow="#2b1c14", shine="#3b2c24", top="#33508f", topd="#25396b", iris="#3a2415", lash=.03, eye=1, sep=.27, eyez=.07, mouth=1, shoulder=.86))
 
 def mix_keys(keys, t, table, dur):
     """Value of a key list [(time, name)] at t: (from, to, progress), eased with a small overshoot."""
@@ -126,7 +126,7 @@ def lerp(a, b, k):
     return tuple(lerp(x, y, k) for x, y in zip(a, b)) if isinstance(a, tuple) else a + (b - a) * k
 
 # ---------------------------------------------------------------- the person
-SHOULDER, L1, L2 = (.86, 1.98), 1.15, 1.02
+SHOULDER_Z, L1, L2 = 1.98, 1.15, 1.02
 
 class Hand:
     def __init__(self, parent, look, inner):
@@ -178,6 +178,8 @@ class Person:
         self.neck = empty((0, -.02, 2.3), body)
         rect(.42, .5, L["shade"], (0, .02, .06), parent=self.neck, r=.1, depth=.14)
         self.head = empty((0, -.06, .92), self.neck)
+        if kind == "Meera":
+            self.head.scale = (1.08, 1, 1.08)
         self._head(self.head, kind)
 
     # -- building -------------------------------------------------
@@ -197,8 +199,8 @@ class Person:
 
     def _torso(self, b, kind):
         top, dark = self.L["top"], self.L["topd"]
-        w = .92 if kind == "Meera" else 1.02
-        shape = [(0, -.1), (.66, -.08), (.62 if kind == "Meera" else .74, .75), (w - .08, 1.5), (w + .04, 1.92), (w - .2, 2.2), (.3, 2.36), (0, 2.36)]
+        w = .82 if kind == "Meera" else 1.02
+        shape = [(0, -.1), (.66, -.08), (.55 if kind == "Meera" else .74, .75), (w - .08, 1.5), (w + .04, 1.92), (w - .2, 2.2), (.3, 2.36), (0, 2.36)]
         poly(sym(shape), top, parent=b, depth=.24)
         for sx in (-1, 1):  # folds at the waist and armpit
             flat(band([(sx * .56, .45), (sx * .4, .52), (sx * .22, .5)], lambda u: .018 * (1 - u) + .003), dark, -.13, b)
@@ -239,19 +241,20 @@ class Person:
 
     def _arm(self, b, sx, kind):
         L = self.L
-        sh = empty((sx * SHOULDER[0], -.24, SHOULDER[1]), b)
+        sh = empty((sx * L["shoulder"], -.24, SHOULDER_Z), b)
         up = empty(parent=sh)
-        limb(L1, .235, .185, L["top"], up)
+        k = .86 if kind == "Meera" else 1
+        limb(L1, .235 * k, .185 * k, L["top"], up)
         flat(band([(-.1, -.2), (.02, -.26), (.13, -.24)], lambda u: .014), L["topd"], -.075, up)
         el = empty((0, -.05, -L1), sh)
         fore = empty(parent=el)
         limb(L2, .165, .115, L["skin"], fore)
         sleeve = {"Meera": .5, "Parag": .2}.get(kind, .8)  # rolled to different lengths
-        w = .19 - .05 * sleeve
-        limb(L2 * sleeve, .19, w + .01, L["top"], fore, -.012, .14)
+        w = (.19 - .05 * sleeve) * k
+        limb(L2 * sleeve, .19 * k, w + .01, L["top"], fore, -.012, .14)
         rect(w * 2 + .1, .13, L["topd"], (0, -.03, -L2 * sleeve - .04), parent=fore, depth=.17, r=.04)
-        for k in (-1, 0, 1):  # elbow wrinkles
-            flat(band([(-.12, .05 * k + .02), (0, .05 * k - .02), (.12, .05 * k + .02)], lambda u: .011 * math.sin(math.pi * u) + .002), L["topd"], -.09, el)
+        for j in (-1, 0, 1):  # elbow wrinkles
+            flat(band([(-.11, .05 * j + .02), (0, .05 * j - .02), (.11, .05 * j + .02)], lambda u: .011 * math.sin(math.pi * u) + .002), L["topd"], -.09, el)
         wr = empty((0, -.03, -L2), el)
         if kind == "Parag" and sx > 0:  # watch
             rect(.27, .1, "ink", (0, -.02, .12), parent=wr, depth=.16, r=.03)
@@ -273,11 +276,12 @@ class Person:
                 disc(.055, "amber", (sx * .71, -.13, -.25), depth=.04, parent=self.back)
         if soft:
             poly(sym([(0, -.55), (.5, -.5), (.76, -.05), (.76, .5), (.45, .92), (0, 1.03)]), hair, (0, .06, 0), parent=self.back, depth=.14)
-            poly(spline([(-.36, 1.1), (0, .92), (.36, 1.1), (.34, 1.42), (0, 1.56), (-.34, 1.42)]), hair, (.12, .02, 0), parent=self.back, depth=.16)
+            poly(spline([(-.4, 1.12), (0, .9), (.4, 1.12), (.42, 1.46), (.2, 1.66), (0, 1.62), (-.22, 1.67), (-.42, 1.44)]), hair, (.12, .02, 0), parent=self.back, depth=.16)
             for r in (.24, .14):
                 flat(band([(.12 + r * math.cos(a / 5), 1.24 + r * math.sin(a / 5)) for a in range(2, 24)], lambda u: .016), shine, -.08, self.back)
-            rect(.36, .1, "amber", (.12, -.08, 1.0), parent=self.back, depth=.06, r=.04)
-            jaw = [(0, -.82), (.22, -.77), (.46, -.5), (.62, -.08), (.62, .36), (.44, .72), (0, .84)]
+            for i in range(5):  # scrunchie
+                disc(.085, "#f2888a" if i % 2 else "#e56f78", (.12 + (i - 2) * .11, -.08 - .01 * (i % 2), .99 - .02 * abs(i - 2)), depth=.06, parent=self.back)
+            jaw = [(0, -.71), (.24, -.685), (.5, -.5), (.68, -.12), (.66, .36), (.46, .72), (0, .84)]
         else:
             jaw = [(0, -.84), (.32, -.79), (.55, -.5), (.64, -.05), (.64, .4), (.46, .72), (0, .84)]
         poly(sym(jaw), skin, parent=h, depth=.2)
@@ -291,10 +295,12 @@ class Person:
             for sx in (-1, 1):
                 k = 1 if kind == "Parag" else 1.35
                 flat(spline([(sx * .01, -.235), (sx * .14, -.225 * 1), (sx * .27 * k, -.33 * (1 if k == 1 else .85)), (sx * .13, -.29 * k ** .3), (sx * .01, -.3)], 4), hair, -.075, f, .03)
-        self.cheeks = [disc(.13, L["blush"], (sx * .4, -.012, -.23), depth=.015, sz=.7, parent=f, bevel=False) for sx in (-1, 1)]
+        self.cheeks = [disc(.15 if soft else .13, L["blush"], (sx * (.45 if soft else .4), -.012, -.29 if soft else -.23), depth=.015, sz=.7, parent=f, bevel=False) for sx in (-1, 1)]
         # nose
-        self.nose = empty((0, -.03, -.1), f)
-        flat(band([(-.05, .2), (-.065, .06), (-.09, -.03)], lambda u: .012), shade, 0, self.nose)
+        self.nose = empty((0, -.03, -.17 if soft else -.1), f)
+        self.nose.scale = (.55, 1, .55) if soft else (1, 1, 1)
+        if not soft:
+            flat(band([(-.05, .2), (-.065, .06), (-.09, -.03)], lambda u: .012), shade, 0, self.nose)
         flat(spline([(-.12, -.05), (0, -.12), (.12, -.05), (.07, .02), (-.07, .02)], 4), shade, 0, self.nose)
         poly(spline([(-.085, -.01), (0, -.075), (.085, -.01), (.05, .06), (-.05, .06)], 4), skin, (0, -.025, 0), parent=self.nose, depth=.04)
         # eyes and brows start as placeholders; act() reshapes them every frame
@@ -302,11 +308,11 @@ class Person:
         ph = lambda n: [(math.cos(2 * math.pi * i / n) * .1, math.sin(2 * math.pi * i / n) * .1) for i in range(n)]
         self.eyes = []
         for sx in (-1, 1):
-            e = empty((sx * .27, -.02, .07), f)
+            e = empty((sx * L["sep"], -.02, L["eyez"]), f)
             self.eyes.append(dict(sx=sx, g=e, white=flat(ph(26), "white", 0, e), iris=flat(ph(20), L["iris"], -.02, e), pupil=flat(ph(16), "#120c09", -.035, e),
-                                  glint=flat(ph(10), "white", -.05, e, glow=.4), lash=flat(ph(26), "#1c120d", -.05, e), crease=flat(ph(26), shade, -.012, e),
+                                  glint=flat(ph(10), "white", -.05, e, glow=.4), spark=flat(ph(10), "white", -.05, e, glow=.4), lash=flat(ph(26), "#1c120d", -.05, e), crease=flat(ph(26), shade, -.012, e),
                                   low=flat(ph(26), shade, -.03, e), brow=flat(ph(26), L["brow"], -.115, e, .03)))
-        m = self.mouth = empty((0, -.045, -.44), f)
+        m = self.mouth = empty((0, -.045, -.42 if soft else -.44), f)
         self.m = dict(hole=flat(ph(34), "#3a1512", 0, m), tongue=flat(ph(34), "#c9584f", -.012, m), teeth=flat(ph(34), "#fbf6ec", -.022, m),
                       gap=flat(ph(26), "#b9aa98", -.034, m, .01), up=flat(ph(34), L["lip"], -.036, m), down=flat(ph(34), L["lip"], -.036, m))
         for o in f.children_recursive:
@@ -315,16 +321,22 @@ class Person:
         self.drop = poly(spline([(0, .13), (.05, .0), (0, -.06), (-.05, .0)], 4), "#8fd0ee", (.52, -.1, .3), depth=.04, parent=h)
         # hair in front
         if soft:
-            poly(spline([(-.66, .02), (-.7, .45), (-.45, .86), (0, .95), (.45, .86), (.7, .45), (.66, .02), (.6, .34), (.46, .55), (.16, .67), (-.06, .73), (-.32, .6), (-.56, .34)]), hair, (0, -.13, 0), parent=h, depth=.07)
-            for pts in ([(-.1, .8), (.18, .74), (.44, .6), (.6, .36)], [(-.02, .88), (.28, .82), (.5, .68)], [(-.2, .82), (-.42, .68), (-.58, .44)]):
+            poly(spline([(-.66, .02), (-.7, .45), (-.45, .86), (0, .95), (.45, .86), (.7, .45), (.66, .02), (.6, .34), (.44, .58), (.18, .7), (0, .76), (-.18, .7), (-.44, .58), (-.6, .34)]), hair, (0, -.13, 0), parent=h, depth=.07)
+            for pts in ([(.12, .84), (.34, .74), (.55, .52)], [(.05, .92), (.3, .86), (.52, .7)], [(-.12, .84), (-.34, .74), (-.55, .52)]):
                 flat(band(pts, lambda u: .014 * math.sin(math.pi * u) + .003), shine, -.172, h)
-            for sx in (-1, 1):
-                flat(band([(sx * .62, .2), (sx * .67, -.1), (sx * .63, -.42), (sx * .67, -.6)], lambda u: .035 * (1 - u) + .006), hair, -.15, h, .04)
+            for sx in (-1, 1):  # soft curls beside the cheeks
+                flat(band([(sx * .63, .3), (sx * .71, 0), (sx * .68, -.3), (sx * .74, -.55), (sx * .66, -.7), (sx * .58, -.64)], lambda u: .055 * (1 - u) + .008), hair, -.15, h, .04)
+            for pts in ([(-.04, .86), (-.2, .74), (-.38, .58), (-.52, .4)], [(.02, .86), (.2, .76), (.38, .6), (.53, .4)]):  # swept fringe
+                flat(band(pts, lambda u: .075 * (1 - u) + .006), hair, -.168, h, .03)
+            fl = empty((-.56, -.2, .62), h)
+            for i in range(5):
+                q = 2 * math.pi * i / 5 + .3
+                disc(.085, "#f7a6ad", (.09 * math.cos(q), 0, .09 * math.sin(q)), depth=.04, parent=fl)
+            disc(.055, "amber", (0, -.035, 0), depth=.04, parent=fl)
             for e in self.eyes:
                 sx = e["sx"]
-                ring(.255, .222, "#d8a13a", (sx * .27, -.1, .07), depth=.035, parent=f)
-                flat(band([(sx * .52, .1), (sx * .68, .12)], lambda u: .016), "#d8a13a", -.1, f, .03)
-            flat(band([(-.03, .1), (0, .12), (.03, .1)], lambda u: .017), "#d8a13a", -.1, f, .03)
+                ring(.307, .282, "#e0a93f", (sx * .31, -.1, 0), depth=.035, parent=f)
+                flat(band([(sx * .615, .04), (sx * .71, .07)], lambda u: .014), "#d8a13a", -.1, f, .03)
         elif kind == "Parag":
             poly(spline([(-.66, .0), (-.72, .45), (-.55, .85), (-.15, 1.08), (.35, 1.1), (.66, .85), (.72, .45), (.66, .0), (.59, .38), (.47, .6), (.1, .66), (-.25, .6), (-.5, .56), (-.59, .36)]), hair, (0, -.13, 0), parent=h, depth=.09)
             for pts in ([(-.45, .66), (-.2, .86), (.2, .93), (.5, .8)], [(-.3, .62), (0, .76), (.3, .76)], [(-.55, .72), (-.35, .94), (-.05, 1.0)]):
@@ -339,7 +351,8 @@ class Person:
     # -- acting ---------------------------------------------------
     def _eye(self, e, f, gx, gz, blink):
         sx = e["sx"]
-        W, top, low = .175, max(.012, .175 * f["eye"] * blink), max(.008, .13 * (1 - f["squint"]) * (1 if blink > .5 else .3))
+        z = self.L["eye"]
+        W, top, low = .175 * z, max(.012, .175 * z * f["eye"] * blink), max(.008, .13 * z * (1 - f["squint"]) * (1 if blink > .5 else .3))
         n = 13
         xs = [-W + 2 * W * i / (n - 1) for i in range(n)]
         hump = lambda x: max(0, 1 - (x / W) ** 2) ** .62
@@ -354,9 +367,11 @@ class Person:
                 pts.append((x, clamp(cz + r * math.sin(a), dn(x), up(x))))
             reshape(o, pts)
         cx, cz = gx * .075, gz * .06
-        blob(e["iris"], .105, cx, cz, 20)
-        blob(e["pupil"], .055, cx, cz, 16)
-        blob(e["glint"], .026, cx + .035, cz + .04, 10)
+        big = z ** 1.6  # cute eyes: the iris grows faster than the eye
+        blob(e["iris"], .105 * big, cx, cz, 20)
+        blob(e["pupil"], .055 * big, cx, cz, 16)
+        blob(e["glint"], .026 * big ** 1.3, cx + .035 * big, cz + .04 * big, 10)
+        blob(e["spark"], .012 * big if z > 1 else .001, cx - .045 * big, cz - .045 * big, 10)
         lash = self.L["lash"]
         ln = [(x, up(x)) for x in xs]
         if sx < 0:
@@ -367,17 +382,17 @@ class Person:
         reshape(e["low"], band([(x, dn(x)) for x in xs], lambda u: .007))
         lift = f["asym"] * (1 if sx > 0 else -.35)
         a, b, c = (.325 + .8 * f["bi"] + lift * .6, .355 + .8 * f["bm"] + lift, .3 + .8 * f["bo"] + lift * .8)
-        pts = []
+        pts, up_ = [], .025 if self.kind == "Meera" else 0
         for i in range(n):
             u = i / (n - 1)
-            z = a * (1 - u) * (1 - 2 * u) + 4 * b * u * (1 - u) + c * u * (2 * u - 1)  # through inner, middle, outer
+            z = up_ + a * (1 - u) * (1 - 2 * u) + 4 * b * u * (1 - u) + c * u * (2 * u - 1)  # through inner, middle, outer
             pts.append((sx * (-.15 + .36 * u), z))
-        thick = .032 if self.kind == "Meera" else .042
+        thick = .025 if self.kind == "Meera" else .042
         reshape(e["brow"], band(pts, lambda u: thick * (1 - .7 * u) * min(1, .4 + 5 * u) + .003), .03)
 
     def _mouth(self, f, op, wd):
         n = 17
-        W = .2 * f["wide"] * wd
+        W = .2 * f["wide"] * wd * self.L["mouth"]
         s = [-1 + 2 * i / (n - 1) for i in range(n)]
         curve = [f["curve"] * .15 * (v * v - .45) for v in s]
         h = [max(0, 1 - v * v) ** .55 for v in s]
@@ -403,7 +418,7 @@ class Person:
     def _set_arm(self, a, pose, fingers, t, wiggle):
         (ex, ez), (wx, wz), ang, _, palm = pose
         sx = a["sx"]
-        S, E, W = (SHOULDER[0], SHOULDER[1]), (ex, ez), (wx, wz)
+        S, E, W = (self.L["shoulder"], SHOULDER_Z), (ex, ez), (wx, wz)
         down = lambda p, q: math.atan2(q[0] - p[0], p[1] - q[1])  # 0 = straight down, + = outward
         u, v, h = down(S, E), down(E, W), math.radians(ang)
         lu, lv = math.dist(S, E), math.dist(E, W)
@@ -444,7 +459,7 @@ class Person:
                 q = math.sin(walk[0] + (0 if i else math.pi)) * gait
                 pose[0], pose[1] = (pose[0][0], pose[0][1] + .06 * q), (pose[1][0] + .42 * q * a["sx"], pose[1][1] + .12 * abs(q))
             self._set_arm(a, pose, fingers, t, 1 if pb[3] == "type" else 0)
-            a["sh"].location.z = SHOULDER[1] + f["lift"]
+            a["sh"].location.z = SHOULDER_Z + f["lift"]
         for i, (hip, knee, foot) in enumerate(self.legs):
             q = (walk[0] if walk else 0) + i * math.pi
             hip.rotation_euler.y = -.46 * math.sin(q) * gait
