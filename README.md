@@ -3,7 +3,7 @@
 Turn a short script and its narration into a vertical paper-cutout explainer video (1080x1920) with word-timed
 captions. It is a small engine plus a [Claude Code skill](skills/paper-reel/SKILL.md) that writes and checks the videos with you.
 
-- Two original characters, Meera and Parag, with lip movement and expressions
+- Two original characters, Meera and Parag (plus a guard), with elbows, wrists, five jointed fingers, letter-based lip movement and 14 expressions
 - Scenes rendered in Blender on your GPU; captions and cover made with Remotion
 - Captions move to the emptiest part of the frame
 - Sound effects and music are generated in code

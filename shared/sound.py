@@ -86,6 +86,13 @@ def load(path):
 def cues(n, T, W):
     if n == 8:  # one continuous scene: sounds follow the story, not every line
         return [("warn", T[1][1] - .6), ("tick", T[5][1]), ("whoosh", T[6][1] - .6), ("chime", T[9][1])]
+    word = lambda w, turn: next(c["s"] for c in W if c["turn"] == turn and w.lower() in c["w"].lower())
+    if n == 9:
+        return [("warn", word("GRUB", 0)), ("stamp", T[1][1] + .9), ("warn", T[3][1] + 1.5), ("whoosh", T[4][1] + 1.0), ("tick", word("Option", 5)), ("stamp", T[7][1]), ("tick", T[8][1] + .4),
+                ("tick", word("passwd", 8)), ("chime", T[12][1]), ("warn", word("ruko", 12)), ("rustle", word("encryption", 13) - .2)]
+    if n == 10:
+        return [("warn", word("incorrect", 0)), ("warn", T[1][1] + .9), ("warn", T[4][1] + 2), ("stamp", T[5][1] + 1.8), ("whoosh", T[6][1] + .5), ("clunk", word("ID", 6)), ("whoosh", T[8][1]),
+                ("chime", word("card", 8)), ("tick", word("touch", 9)), ("stamp", T[12][1]), ("chime", T[13][1]), ("rustle", word("disable", 14) - .3)]
     return [("whoosh", t[1] - .2) for t in T[1:]]  # add your own (name from FX, seconds) pairs per film
 
 

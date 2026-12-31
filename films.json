@@ -736,5 +736,198 @@
    "चलो चाय. वैसे, तुमने कभी लॉक फाइल डिलीट की है?"
   ],
   "caption_y": 150
+ },
+ "9": {
+  "title": "RHEL rescue",
+  "cover": [
+   "ROOT + GRUB",
+   "PASSWORD",
+   "DONO GAYE?"
+  ],
+  "keywords": [
+   "root",
+   "GRUB",
+   "ISO",
+   "Rescue",
+   "passwd",
+   "chroot",
+   "autorelabel",
+   "setpassword",
+   "encrypt"
+  ],
+  "lines": [
+   [
+    "Meera",
+    "Parag! Root password bhool gayi. Aur GRUB password bhi!"
+   ],
+   [
+    "Meera",
+    "Ab poora server reinstall karna padega?"
+   ],
+   [
+    "Parag",
+    "Ruko. Reinstall nahi. Console access hai?"
+   ],
+   [
+    "Meera",
+    "Haan, par GRUB mein E dabate hi password maangta hai."
+   ],
+   [
+    "Parag",
+    "Toh GRUB ko chhodo. RHEL ki install ISO se boot karo."
+   ],
+   [
+    "Parag",
+    "Troubleshooting, phir Rescue system. Option ek, Continue."
+   ],
+   [
+    "Meera",
+    "Shell mil gaya! Ab passwd chalaun?"
+   ],
+   [
+    "Parag",
+    "Ruko ruko! Abhi chalaya toh ISO ka password badlega, server ka nahi."
+   ],
+   [
+    "Parag",
+    "Pehle chroot, slash mnt slash sysroot. Phir passwd root."
+   ],
+   [
+    "Meera",
+    "Aur GRUB ka password?"
+   ],
+   [
+    "Parag",
+    "Wahin grub2 setpassword chalao. Naya set ho jayega."
+   ],
+   [
+    "Parag",
+    "Aur touch slash dot autorelabel. Warna SELinux login rok dega."
+   ],
+   [
+    "Meera",
+    "Login ho gaya! Par ruko, phir toh koi bhi aise ghus sakta hai?"
+   ],
+   [
+    "Parag",
+    "Haan! Isliye disk encrypt karo. Tumhare server pe encryption hai? Yes ya no?"
+   ]
+  ],
+  "timing_lines": [
+   "पराग! रूट पासवर्ड भूल गयी. और ग्रब पासवर्ड भी!",
+   "अब पूरा सर्वर रीइंस्टॉल करना पड़ेगा?",
+   "रुको. रीइंस्टॉल नहीं. कंसोल एक्सेस है?",
+   "हां, पर ग्रब में ई दबाते ही पासवर्ड मांगता है.",
+   "तो ग्रब को छोड़ो. आरएचईएल की इंस्टॉल आईएसओ से बूट करो.",
+   "ट्रबलशूटिंग, फिर रेस्क्यू सिस्टम. ऑप्शन एक, कंटिन्यू.",
+   "शेल मिल गया! अब पासवर्ड चलाऊं?",
+   "रुको रुको! अभी चलाया तो आईएसओ का पासवर्ड बदलेगा, सर्वर का नहीं.",
+   "पहले सीएचरूट, स्लैश एमएनटी स्लैश सिसरूट. फिर पासवर्ड रूट.",
+   "और ग्रब का पासवर्ड?",
+   "वहीं ग्रब2 सेटपासवर्ड चलाओ. नया सेट हो जायेगा.",
+   "और टच स्लैश डॉट ऑटोरीलेबल. वरना एसईलिनक्स लॉगिन रोक देगा.",
+   "लॉगिन हो गया! पर रुको, फिर तो कोई भी ऐसे घुस सकता है?",
+   "हां! इसलिए डिस्क एन्क्रिप्ट करो. तुम्हारे सर्वर पे एन्क्रिप्शन है? यस या नो?"
+  ],
+  "caption_y": 1440
+ },
+ "10": {
+  "title": "SELinux label",
+  "cover": [
+   "SAHI PASSWORD",
+   "LOGIN",
+   "INCORRECT?"
+  ],
+  "keywords": [
+   "password",
+   "incorrect",
+   "SELinux",
+   "shadow",
+   "label",
+   "break",
+   "chroot",
+   "autorelabel",
+   "Relabel"
+  ],
+  "lines": [
+   [
+    "Meera",
+    "Root password reset kiya. Phir bhi, login incorrect!"
+   ],
+   [
+    "Meera",
+    "Teen baar check kiya. Main paagal ho rahi hoon kya?"
+   ],
+   [
+    "Parag",
+    "Paagal nahi ho. Ek chhota step reh gaya."
+   ],
+   [
+    "Parag",
+    "rd dot break mein SELinux load nahi hota."
+   ],
+   [
+    "Parag",
+    "Wahan passwd chalao, toh shadow file ka label kho jata hai."
+   ],
+   [
+    "Meera",
+    "Matlab password sahi, par file ka label galat?"
+   ],
+   [
+    "Parag",
+    "Haan. Jaise tum sahi ho, par ID card gayab. Guard andar nahi jaane dega."
+   ],
+   [
+    "Meera",
+    "Toh SELinux hi off kar doon?"
+   ],
+   [
+    "Parag",
+    "Arre nahi! Guard ko nahi hatana, card banwana hai."
+   ],
+   [
+    "Parag",
+    "Wapas rd dot break. Remount, chroot, phir touch slash dot autorelabel."
+   ],
+   [
+    "Parag",
+    "Do baar exit. Ab server har file ka label theek karega."
+   ],
+   [
+    "Meera",
+    "Yeh toh atak gaya! Power off kar doon?"
+   ],
+   [
+    "Parag",
+    "Haath mat lagana! Relabel chal raha hai, time lagta hai."
+   ],
+   [
+    "Meera",
+    "Login ho gaya! Ek khaali file ne bacha liya."
+   ],
+   [
+    "Parag",
+    "Sach batana, tumne kabhi gusse mein SELinux disable kiya hai?"
+   ]
+  ],
+  "timing_lines": [
+   "रूट पासवर्ड रीसेट किया. फिर भी, लॉगिन इनकरेक्ट!",
+   "तीन बार चेक किया. मैं पागल हो रही हूं क्या?",
+   "पागल नहीं हो. एक छोटा स्टेप रह गया.",
+   "आरडी डॉट ब्रेक में एसईलिनक्स लोड नहीं होता.",
+   "वहां पासवर्ड चलाओ, तो शैडो फाइल का लेबल खो जाता है.",
+   "मतलब पासवर्ड सही, पर फाइल का लेबल गलत?",
+   "हां. जैसे तुम सही हो, पर आईडी कार्ड गायब. गार्ड अंदर नहीं जाने देगा.",
+   "तो एसईलिनक्स ही ऑफ कर दूं?",
+   "अरे नहीं! गार्ड को नहीं हटाना, कार्ड बनवाना है.",
+   "वापस आरडी डॉट ब्रेक. रीमाउंट, सीएचरूट, फिर टच स्लैश डॉट ऑटोरीलेबल.",
+   "दो बार एग्जिट. अब सर्वर हर फाइल का लेबल ठीक करेगा.",
+   "ये तो अटक गया! पावर ऑफ कर दूं?",
+   "हाथ मत लगाना! रीलेबल चल रहा है, टाइम लगता है.",
+   "लॉगिन हो गया! एक खाली फाइल ने बचा लिया.",
+   "सच बताना, तुमने कभी गुस्से में एसईलिनक्स डिसेबल किया है?"
+  ],
+  "caption_y": 1440
  }
 }
