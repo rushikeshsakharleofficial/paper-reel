@@ -14,6 +14,9 @@ Never repeat a topic in this list, even with a new hook. Every daily run adds th
 - 9: RHEL rescue
 - 10: SELinux label
 
+## Carousels made here
+- Linux folders: which folder to open when the server is down
+
 ## Posts (date, start of caption)
 - 2027-01-01 Root password reset kiya, phir bhi "Login incorrect"? Password sahi hai. Ek
 - 2027-01-01 Root password bhool gaye, aur GRUB bhi locked? Server format mat karna. Ins

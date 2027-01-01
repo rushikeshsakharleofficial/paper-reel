@@ -91,6 +91,9 @@ Write `out/N/quality-review.md` and say what was not checked (you cannot hear th
 - Send reel, cover, caption, pinned comment and story idea together. Suggest about 10 AM IST: 14 of 24 reels posted 8 AM-12 noon passed 1,000 plays.
 - After 48 hours compare plays, shares, saves and watch time with the median, and update the numbers in this file.
 
+## Feed images and stories (still)
+`shared/feed/` makes a 1080x1350 carousel and 1080x1920 stories as PNG with the same characters and colours. See `daily-run.md`, step 6, also for the hook rules (step 3).
+
 ## Carousel (animated multi-page feed post)
 Use when asked for a feed post, slides or pages instead of a reel.
 - Work in `<day>/carousels/<topic>/` (see Folders), never inside a film's `out/`. Import `kit.py` from the project's `shared/blender/`.
