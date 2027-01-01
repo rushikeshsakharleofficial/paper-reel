@@ -9,6 +9,7 @@ SCENE=shared/blender/v$N.py  # a film's own scene file wins over the template
 [ -f $SCENE ] || SCENE=shared/blender/scene.py
 $PY shared/transcribe.py $N
 $PY shared/align.py $N
+$PY shared/voices.py $N || echo "listen to these lines before you wait for the render"
 $PY shared/sound.py $N
 mkdir -p build $O $P/frames $P/audio $P/covers
 rm -rf build/v$N/frames

@@ -46,6 +46,7 @@ Then show a shot list (one line per turn) and build from it. If the user already
 
 ## 4. Voices
 Use whatever text-to-speech or recording the user has. Save it as `shared/audio/vN.wav`. Put the emotion of each line in the voice direction (panicking, teasing, urgent), never in the text. For non-English or mixed-language speech add `timing_lines` (same word count, native script).
+Two-speaker text-to-speech can give a line to the wrong voice, mostly when one speaker has several lines in a row. Run `shared/voices.py N` after `align.py` (`render.sh` does it and warns; an excited line can be a false alarm, so listen to it). Re-record a wrong line with a single-voice call, put it in the same time slot, then re-render only those frames.
 
 ## 5. Scenes
 Default: write `shared/blender/vN.py` on the people rig (`people.py` + `stage.py`). Copy `v10.py` (day office plus a second set) or `v9.py` (server room, walk-in, held prop). Only simple panel films use `scene.py`.
