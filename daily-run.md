@@ -46,6 +46,6 @@ Before starting, delete `build/vN/frames` of films from earlier days to free spa
 ## 8. Check and hand over
 - ffprobe (1080x1920, sound, length), one frame every 1.5 s across the film, cover, `voices.py`. Write `out/N/quality-review.md`.
 - Send reel.mp4 and cover.jpg of each film, the carousel and story PNGs, and the captions file. Status: ON HOLD, waiting for the owner's review. Say what was not checked (sound by ear, commands on a real server).
-- Commit the sources. Push only if GitHub is connected.
+- Commit the sources and push to branch `claude/week1-scripts` (never to the default branch). The repository is public: no keys, e-mail addresses or private notes in any file.
 
 If `/tmp/bl` is missing: get `blender-4.5.18-linux-x64.tar.xz` from https://download.blender.org/release/Blender4.5/ and unpack it there. If `.venv` or `node_modules` is missing: `pip install -r requirements.txt` in a new `.venv`, `npm install`.
