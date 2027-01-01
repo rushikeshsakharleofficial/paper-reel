@@ -1,0 +1,155 @@
+# Topics already on @sysupdate or already made
+
+Never repeat a topic in this list, even with a new hook. Every daily run adds the posts made since the newest date here, and its own 3 picks.
+
+## Films in this project
+- 1: SSH: refused or timed out
+- 2: chmod 777 still denied
+- 3: grep part 2
+- 4: SSH key, still password
+- 5: port already in use
+- 6: works manually, not in cron
+- 7: lost sudo
+- 8: dpkg lock
+- 9: RHEL rescue
+- 10: SELinux label
+
+## Posts (date, start of caption)
+- 2027-01-01 Root password reset kiya, phir bhi "Login incorrect"? Password sahi hai. Ek
+- 2027-01-01 Root password bhool gaye, aur GRUB bhi locked? Server format mat karna. Ins
+- 2027-01-01 Ansible restarting every server at once? Roll it with serial. Day 19 of 30.
+- 2027-01-01 "certificate is not yet valid"? Server ki ghadi check karo. date timedatect
+- 2026-12-31 dpkg lock error? Don't delete the lock file. apt install stuck on "Could no
+- 2026-12-31 chmod 777 ke baad bhi Permission denied? Linux poora raasta check karta hai
+- 2026-12-31 Raat bhar mein disk full? sudo du -xh --max-depth=1 / | sort -h | tail Spac
+- 2026-12-31 Kernel patch kiya, phir bhi scanner flag? Shayad purana kernel chal raha ha
+- 2026-12-31 Deploy fails halfway and leaves the server broken? Use block / rescue. Day
+- 2026-12-30 fstab edit ke baad emergency mode? 1) journalctl -xb 2) mount -o remount,rw
+- 2026-12-30 Wi-Fi gaya aur SSH job bhi? tmux use karo. tmux new -s backup Detach: Ctrl+
+- 2026-12-30 Scared to run that playbook on prod? Dry run it. Day 17 of 30. ansible-play
+- 2026-12-29 Which Linux should you pick? 9 flavours, one job each. Swipe for desktop, s
+- 2026-12-29 Unknown SUID file = root ka darwaza ho sakta hai. sudo find / -xdev -perm -
+- 2026-12-29 Re-running a whole playbook for one change? Use tags. Day 16 of 30. ansible
+- 2026-12-29 Load high, CPU idle? Aksar disk ka wait hota hai. 1) top → wa 2) iostat -x
+- 2026-12-29 100 GB transfer 99% pe fail? SCP shuru se chalega, rsync -P wahin se aage b
+- 2026-12-28 kill -9 se defunct process nahi hata? Woh zombie hai. ps -o ppid= -p <PID>
+- 2026-12-28 Ubuntu password bhool gaye? Reinstall ki zaroorat nahi. 1) Restart, GRUB me
+- 2026-12-28 SSH: Connection refused vs timed out. Alag problems hain. Refused: aam taur
+- 2026-12-28 "couldn't resolve module/action" in your playbook? Install the collection.
+- 2026-12-27 ansible tutorial: 'item' is undefined in your Ansible loop (Linux server)
+- 2026-12-27 ZeroTier security incident: why a password reset isn't enough ZeroTier says
+- 2026-12-27 Linux man command: why are there two manual pages called passwd? man passwd
+- 2026-12-27 Linux anacron root backdoor: is your server affected? (CVE-2026-159651) A s
+- 2026-12-27 Indian banking cyber attacks in December 2026: what actually happened? Bank
+- 2026-12-26 ansible tutorial: "Could not detect which major revision of dnf" on a Linux
+- 2026-12-26 Linux network monitoring commands: server slow, is it really the network? C
+- 2026-12-25 ansible tutorial: object of type 'dict' has no attribute 'distribution' on
+- 2026-12-24 Claude Opus 5.6 vs Opus 5.5: what changed, and why researchers are angry
+- 2026-12-24 Ansible tutorial: inventory says http_port=8080, playbook still uses 80 (An
+- 2026-12-23 Why does your AI agent make 10 trips for 10 tool calls? MCP explained for D
+- 2026-12-23 Ansible template vs copy module: which to use (Ansible tutorial, Day 10 of
+- 2026-12-22 Day 9 of 30: one Ansible playbook, three core modules, a running nginx serv
+- 2026-12-22 "accept4() failed (24: Too many open files)" on your Linux server, even aft
+- 2026-12-21 PLAY RECAP: ok=3 changed=2. But what is a play? Ansible Day 8 of 30 Couldn
+- 2026-12-21 Claude's next Opus will block certain LLM-building work, not every request.
+- 2026-12-20 Load balancer types: what to do when 1 NGINX server melts and 3 sit idle 🔍
+- 2026-12-20 "curl: (7) Failed to connect" while DNS resolves fine on your Linux server?
+- 2026-12-20 "changed=0" on the second run of your Ansible playbook on a Linux server? T
+- 2026-12-19 Acronis Backup plugin exploited on Linux cPanel servers: CISA KEV alert, De
+- 2026-12-18 Dirty Wrap: any local user can become root on Linux kernels from v4.20 (201
+- 2026-12-18 Deleted the log, disk still 100% on your Linux server? The file isn't reall
+- 2026-12-18 Barracuda ESG root RCE + Drupal JSON:API leak, both exploited now. Linux se
+- 2026-12-18 "50 servers, are they up?" on your Linux servers? One Ansible line answers
+- 2026-12-17 Patched the kernel? Check which build is actually running. Dirty Wrap (CVE
+- 2026-12-17 One missing slash and rsync copied the wrong thing. Save this cheat sheet.
+- 2026-12-17 CVE-2024-38474: Apache is on CISA's exploited list. Check your Linux server
+- 2026-12-17 "[WARNING]: provided hosts list is empty" on your Linux server? Your Ansibl
+- 2026-12-17 "Copied 40 GB again for one changed file" on your Linux server? Stop using
+- 2026-12-16 invalidCredentials, but still vCenter admin: CVE-2026-123903 is being explo
+- 2026-12-16 ansible: command not found on your Linux server? Day 3 of 30. Install Ansib
+- 2026-12-16 Your API key is sitting in plain text on your Linux box. 7 places to check
+- 2026-12-16 "load average: 14.75" on your Linux server? Here's how to read top. Load =
+- 2026-12-15 dropbear 2025 in your SSH banner? Linux server key leak, CVE-2026-146431 D
+- 2026-12-15 New server? Do these 8 things before anything else (Linux server checklist)
+- 2026-12-15 Ansible changed 50 servers. Zero agents installed. Day 2 of 30. Day 1 cove
+- 2026-12-14 uname -r still shows the old kernel on your Linux server? Reboot required.
+- 2026-12-14 Your Linux server may still be running the old kernel after a kernel update
+- 2026-12-14 Comment DOWN: did you restart your phone or your router first? WhatsApp do
+- 2026-12-14 50 servers, 1 config change. Ansible Day 1 of 30: what Ansible is and why s
+- 2026-12-14 "*** System restart required ***" on your Linux server? Your kernel patch i
+- 2026-12-14 "*** System restart required ***" on a Linux server means your kernel updat
+- 2026-12-13 glibc says 2.39 on your Linux server, but the root bug fix is in 2.45? You
+- 2026-12-13 client_loop: send disconnect: Broken pipe on your Linux server, and the fiv
+- 2026-12-13 Microsoft received a patent in November on training AI across spare PC GPU
+- 2026-12-13 Check a Linux server over SSH without opening a shell (-p, -i, -v, -L) ssh
+- 2026-12-13 "No space left on device" on a Linux server, but df shows 1% used and inode
+- 2026-12-12 kill -9 is the last step, not the first. Here is the safe order when an app
+- 2026-12-12 Your app runs with nohup and dies on every reboot. Here is the 9-line syste
+- 2026-12-12 Service crashed at 3 a.m.? The reason is already written down. Here is how
+- 2026-12-12 Browser loads. Your webhook fails with curl (60): unable to get local issue
+- 2026-12-11 grep tricks for reading Linux logs: stop scrolling 50,000 lines by eye. gr
+- 2026-12-11 Save this: how SSH key login works, in 4 steps. You type ssh alice@server
+- 2026-12-11 Save this for the day SSH says running but won't let you in. SSH connectio
+- 2026-12-11 Linux says “No space left on device.” Before deleting anything else, check
+- 2026-12-10 Save this for when ssh still listens on port 22 after you changed Port in s
+- 2026-12-10 Save this for when Ansible says changed once and success the next time. Tha
+- 2026-12-10 Save this for the day your website will not start. Port 80 is a door, and o
+- 2026-12-10 Save this for the day logrotate skips your app log and says the parent dire
+- 2026-12-10 Save this before your next NGINX rollout: one line in the Ansible template
+- 2026-12-10 Docker exit 137? Check whether Docker recorded an out-of-memory kill before
+- 2026-12-09 Save this for the next time Ansible says "No hosts matched". Day 2 of our A
+- 2026-12-09 Restic says the repository is locked? Before unlocking, read the hostname,
+- 2026-12-09 IIS + classic ASP.NET on an internet-facing server? Watch before your on-ca
+- 2026-12-08 Staging settings slipping into prod? Start by checking how your Ansible rep
+- 2026-12-08 Ansible Linux patching: patched is not rebooted. Your playbook can say fai
+- 2026-12-08 A 503 in the URL can still be a 200. Your grep matched the path, not the HT
+- 2026-12-07 Save this for your next patch weekend. Patching 978 servers by hand is not
+- 2026-12-07 Save this for your next 2 a.m. server page. Linux load average high but CP
+- 2026-12-06 Zero lines and no log file are not the same thing. In this Bash lab, an em
+- 2026-12-05 Your Linux service check turned green. You didn’t change a thing. 🟢 In sys
+- 2026-12-05 Your Linux service check turned green. Nobody enabled it. 🟢 systemd 263-rc2
+- 2026-12-05 PHP-FPM running old version after update? Your terminal says patched, but t
+- 2026-12-05 Linux server slow? These 5 command-line checks help you narrow it down to C
+- 2026-12-05 Every step to upgrade Ubuntu 24.04 to 26.04 is already on the site. Link in
+- 2026-12-04 Ping works, but your website is down. Here are 5 Linux server monitoring ch
+- 2026-12-04 Opened TCP 443 but still seeing HTTP/2? HTTP/3 usually needs a different do
+- 2026-12-04 Nginx is running, but you’re getting 502 Bad Gateway? Check the upstream po
+- 2026-12-04 Cybersecurity news, Nov 27 to Dec 3: two actively exploited Drupal flaws, t
+- 2026-12-03 “Works on my machine.” If it’s listening on 127.0.0.1, that might be the on
+- 2026-12-03 `/data` is 100% full. You added a disk. So why is it still full? 🐧 Linux L
+- 2026-12-03 Port numbers explained: Same server, different doors. An IP address gets y
+- 2026-12-03 FTP vs SFTP: Changing port 21 to 22 won’t turn FTP into SFTP. Plain FTP se
+- 2026-12-03 Changed a DNS record but still getting the old IP? Check which DNS server i
+- 2026-12-02 💀 Even ROOT can't kill this Linux process immediately! You run kill -9. Th
+- 2026-12-02 Two drives. One fails. Does your Linux server stay online? 👀 With RAID 1, t
+- 2026-12-01 You type a Linux command. Press Enter. Get the output. But what's actually
+- 2026-12-01 Save this before your next 2 a.m. disk full alert. Deleted a 100 GB log fi
+- 2026-11-30 🐧 Linux vs Ubuntu: Are they actually the same thing? If you're learning Li
+- 2026-11-30 Still retyping commands? 5 Linux shell tricks your senior never told you.
+- 2026-11-30 Save this for your next server login. One typo and you retype the whole Li
+- 2026-11-30 Save this for the day someone forgets the root password on a RHEL server.
+- 2026-11-29 Why is caching faster than a database? Stop buying bigger servers first. R
+- 2026-11-29 Why does the web have three HTTP versions? Because one pothole used to stop
+- 2026-11-29 Save this for your next server login. Why does Linux say Permission denied
+- 2026-11-29 Save this before your next server login. Stop logging in as root. Why? sud
+- 2026-11-29 Five Linux pipe combos I use on prod all the time. Save this for the next t
+- 2026-11-29 Ever had a server clock drift and break something? Tell me what failed. NT
+- 2026-11-29 Comment OSI and I'll send you the 7 layers cheat sheet. The OSI model expl
+- 2026-11-29 A 12-year-old Linux bug lets strangers get root. Check your NFS servers tod
+- 2026-11-28 Server stuck in dracut with a corrupted XFS? Repair if you can, copy if you
+- 2026-11-28 Same launch day. NZ played hours before most of us. Here's why the GTA 6 ti
+- 2026-11-27 New to Claude Code? Do these 3 things before your first prompt. 1. MCP. Th
+- 2026-11-27 Disk says 40% used. Your deploy still fails. Check this first. "No space l
+- 2026-11-27 A local LLM isn't a giant if-else. It's billions of numbers guessing the ne
+- 2026-11-26 NAT hides your servers. It doesn't protect them. The firewall does that. H
+- 2026-11-26 Forty servers patched. Zero errors. Still vulnerable. Here's the part nobo
+- 2026-11-26 70% of Microsoft's security fixes were memory bugs. That's why Rust keeps w
+- 2026-11-25 Pro, Max or Ultra: what do $20, $100 and $200 actually buy you on Claude?
+- 2026-11-25 I typed 300 random characters as the root password and got in. Alpine SSHol
+- 2026-11-25 Even on a paid plan, Claude says "limit reached". Here's the real reason.
+- 2026-11-24 Tell me what you run, EC2 or Lightsail, and why. Both are AWS, but EC2 vs
+- 2026-11-24 SNMP runs on UDP, and UDP drops packets. So why do we trust it for monitori
+- 2026-11-22 Open Resource Monitor, Disk, sort by Write. Comment IDLE if NVDisplay.Conta
+- 2026-11-20 Save this before you set up your next Linux server. SSH hardening basics f
+- 2026-11-20 SPF passes. DKIM passes. Your mail still lands in spam. It's usually one of
+- 2026-11-20 Patched PHP in October? You're still not done. Check php -v tonight 👇 Octo

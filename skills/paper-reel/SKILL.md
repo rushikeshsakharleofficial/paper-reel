@@ -12,6 +12,7 @@ Never publish or post anything unless the user clearly approves that exact reel.
 - Pull the last ~100 reels (Instagram shows a login wall to browsers: use Apify or the Graph API). Compare each reel with the account's median, not with raw plays.
 - Look at the winners' first line, topic, length and hour, and read their comments: a question asked there is the next reel.
 - Best shapes so far: "locked out / broken server, full rescue" (74k), "N commands worth saving" (26k), "real upgrade, start to finish" (14k), "I patched 978 servers" (5k). Account median: 464.
+- Never repeat a topic: check `covered.md` first and add each new pick to it. The daily batch of 3 follows `daily-run.md`.
 - Say what is measured and what is a guess. Watch time and saves were not readable.
 - Planning several days: one reel a day, each answering the question the last one raised. Table the date, hook, caption, pinned comment and story poll.
 
@@ -80,7 +81,7 @@ Layout at zoom 1: screen z 2..6.8, faces near z 0, desk edge z -3.7, captions be
 First look at stills: `RES=40 SAMPLES=3 blender -b --factory-startup -P shared/blender/vN.py -- --at 0.3,5,12`. At least one still per shot, always including frame 1.
 Show the user a still of the characters, and a silent 3 s sample if the motion is new, before the full render: a look change later restarts an hour of work.
 Then `./render.sh N [cover-frame]`. Re-render part of a film with `-- --range 300-420`.
-No GPU: `DEVICE=CPU RES=83 SAMPLES=5`, one process only (two at once are slower): about 5 s a frame on 4 cores, so an hour for a 50 s reel. Start one job per film: background jobs are stopped after 2 hours. Finished frames stay, so resume with `--range`.
+No GPU: `./render_cpu.sh N [cover-frame]` (`DEVICE=CPU RES=83 SAMPLES=5`, continues where it stopped), one process only (two at once are slower): about 5 s a frame on 4 cores, so an hour for a 50 s reel. Start one job per film: background jobs are stopped after 2 hours. Finished frames stay, so resume with `--range`.
 Then extract frames across the whole film and look for overlaps, cropped characters, hidden text and missing glyphs.
 Write `out/N/quality-review.md` and say what was not checked (you cannot hear the audio: ask the user to listen).
 
