@@ -8,48 +8,53 @@ Follow-up to the 74k reel. Several people asked there what happens if GRUB is lo
 
 Caption:
 ```
-Root password aur GRUB password, dono bhool gaye? Reinstall mat karo.
+Root password bhool gaye, aur GRUB bhi locked? Server format mat karna. Install ISO se 6 step mein wapas.
 
-RHEL 9 root password reset without GRUB:
-1. Install ISO se boot karo
-2. Troubleshooting > Rescue > 1) Continue
+RHCSA wala rd.break yahan kaam nahi karega, kyunki GRUB edit karne ka password hi nahi hai. Isliye rescue mode:
+
+1. RHEL 9 install ISO se boot karo
+2. Troubleshooting > Rescue a Red Hat Enterprise Linux system > 1) Continue
 3. chroot /mnt/sysroot
 4. passwd root
 5. grub2-setpassword
 6. touch /.autorelabel, phir exit aur reboot
 
-chroot se pehle passwd mat chalana, warna ISO ka password badlega.
-Disk encrypted hai toh LUKS passphrase chahiye. Sirf apne servers par karo.
+Sabse common galti: chroot se pehle passwd chalana. Password ISO ka badlega, server ka nahi.
 
-Tumhare server ki disk encrypted hai? YES ya NO likho.
+Console ya VM access chahiye, SSH se nahi hoga. Disk encrypted hai toh LUKS passphrase bhi lagega. Sirf apne servers par karo.
 
-#rhel #linux #sysadmin #redhat #rhcsa
+Us dost ko bhejo jo password bhoolte hi server format kar deta hai 😅
+
+#linux #rhel #rhcsa #sysadmin #redhat
 ```
-Pinned comment: `Kisi ne pucha tha: GRUB password bhi bhool gaye toh? Yeh raha jawab. Next: password reset ke baad bhi login fail kyun hota hai.`
+Pinned comment: `Tumhare server ki disk encrypted hai? YES ya NO likho. Kal ka reel: password sahi, phir bhi "Login incorrect" 👀`
 Story: poll "GRUB password lagaya hai?" YES / NO.
 
 ## Sat 2 Jan: `out/10/reel.mp4` (Sahi password, login incorrect?)
 Caption:
 ```
-Root password reset kiya, phir bhi "Login incorrect"? Password galat nahi hai.
+Root password reset kiya, phir bhi "Login incorrect"? Password sahi hai. Ek khaali file server bachayegi.
 
-rd.break mein SELinux load nahi hota. Wahan passwd chalane se /etc/shadow ka label kho jata hai, aur login ruk jata hai.
+Kya hua: rd.break mein SELinux load nahi hota. Wahan passwd chalaya, toh /etc/shadow ka label kho gaya. Isliye sahi password par bhi login ruk gaya.
 
-Fix:
+SELinux login fix (RHEL 9):
 1. rd.break se dobara boot karo
 2. mount -o remount,rw /sysroot
 3. chroot /sysroot
 4. touch /.autorelabel
-5. exit, exit
+5. exit, exit, phir wait
 
-Relabel mein time lagta hai. Beech mein power off mat karna.
-RHEL 9.0 mein rd.break ki problem report hui hai, 9.1+ use karo.
+Relabel 42% par atka lage, tab bhi power off mat karna. Badi disk par time lagta hai.
 
-Gusse mein SELinux disable kiya hai kabhi? YES ya NO likho.
+SELinux off karna fix nahi hai. Guard ko nahi hatana, ID card banwana hai.
 
-#rhel #selinux #linux #sysadmin #rhcsa
+Note: RHEL 9.0 mein rd.break ki problem report hui hai.
+
+Us dost ko bhejo jo har problem mein pehle setenforce 0 maarta hai 😅
+
+#linux #selinux #rhel #rhcsa #sysadmin
 ```
-Pinned comment: `Part 1 mein GRUB password bhi reset kiya tha, profile par dekho.`
+Pinned comment: `Sach batao, gusse mein SELinux disable kiya hai kabhi? YES ya NO 😅 Part 1 (GRUB password bhi bhool gaye) profile par hai.`
 Story: share the guard scene, poll "SELinux: ON / OFF?"
 
 ## Both days
